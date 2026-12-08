@@ -335,7 +335,7 @@ table.cm td.nt{font-size:12.5px;color:#4A5568;min-width:180px}
 </head>
 <body>
 <div id="proto"><div class="wrap"><b id="t-banner"></b><span class="sp"></span><a href="#/review" id="t-review"></a><a id="t-official" href="https://ga.tjcsabah.com/" target="_blank" rel="noopener"></a></div></div>
-<div id="topbar"><div class="wrap"><div class="lang" role="group" aria-label="Language"><button data-l="en">ENGLISH</button><button data-l="ms">BAHASA MELAYU</button><button data-l="zh">中文</button></div><span class="sp"></span><span class="cdown" title="This website expires on 23 Dec 2026, 11.59pm (Malaysia time)"></span><a href="#/disclaimer" data-k="disclaimer"></a><a href="#/contact" data-k="contact"></a><a href="https://tjc-demo-admin.jeremy-defiry.workers.dev/" class="adm" style="color:#fff;font-weight:600"><svg width="12" height="12" viewBox="0 0 24 24" style="vertical-align:-1px;margin-right:5px" fill="currentColor"><path d="M17 9h-1V7a4 4 0 10-8 0v2H7a2 2 0 00-2 2v9a2 2 0 002 2h10a2 2 0 002-2v-9a2 2 0 00-2-2zm-7-2a2 2 0 114 0v2h-4V7z"/></svg>Admin login</a></div></div>
+<div id="topbar"><div class="wrap"><div class="lang" role="group" aria-label="Language"><button data-l="en">ENGLISH</button><button data-l="ms">BAHASA MELAYU</button><button data-l="zh">中文</button></div><span class="sp"></span><span class="cdown" title="This website expires on 23 Dec 2026, 11.59pm (Malaysia time)"></span><a href="#/disclaimer" data-k="disclaimer"></a><a href="#/contact" data-k="contact"></a><a href="https://tjc-demo-admin.eisb.workers.dev/" class="adm" style="color:#fff;font-weight:600"><svg width="12" height="12" viewBox="0 0 24 24" style="vertical-align:-1px;margin-right:5px" fill="currentColor"><path d="M17 9h-1V7a4 4 0 10-8 0v2H7a2 2 0 00-2 2v9a2 2 0 002 2h10a2 2 0 002-2v-9a2 2 0 00-2-2zm-7-2a2 2 0 114 0v2h-4V7z"/></svg>Admin login</a></div></div>
 <header><div class="wrap">
   <a class="brand" href="#/home"><img src="assets/logo.svg?v=3" alt="Gereja Yesus Benar" width="335" height="38"><div class="brandtxt"><b id="t-site"></b><span id="t-sub"></span></div></a><span class="livedemo">LIVE DEMO</span>
   <button id="burger" aria-label="Menu">&#9776;</button>
@@ -371,7 +371,7 @@ function chrome(){
   document.getElementById('f-addr').innerHTML=`${esc(C.contact.addr)}<br>${t(C.ui.phone)}: ${esc(C.contact.phone)}<br><a href="mailto:${C.contact.email}">${C.contact.email}</a>`;
   document.getElementById('f-note').textContent=t(C.ui.footerNote);
   document.getElementById('f-nav1').innerHTML=['about','history','beliefs','organisation','news','resources'].map(k=>`<div><a href="#/${k}">${t(C.ui.nav[k])}</a></div>`).join('');
-  document.getElementById('f-nav2').innerHTML=['churches','calendar','contact','disclaimer','privacy'].map(k=>`<div><a href="${HREF(k)}">${t(C.ui.nav[k])}</a></div>`).join('')+`<div><a href="https://tjc-demo-admin.jeremy-defiry.workers.dev/">Admin login</a></div>`;
+  document.getElementById('f-nav2').innerHTML=['churches','calendar','contact','disclaimer','privacy'].map(k=>`<div><a href="${HREF(k)}">${t(C.ui.nav[k])}</a></div>`).join('')+`<div><a href="https://tjc-demo-admin.eisb.workers.dev/">Admin login</a></div>`;
   document.getElementById('f-proto').textContent=t(C.ui.banner);document.getElementById('f-copy').textContent=t(C.ui.site);
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));

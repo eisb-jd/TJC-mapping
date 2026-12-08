@@ -52,7 +52,7 @@ const CT={
  fTooBig:{en:'The image is larger than 5 MB.',ms:'Gambar melebihi 5 MB.',zh:'图片超过 5 MB。'},
  fEndBefore:{en:'The end must be after the start.',ms:'Masa tamat mesti selepas masa mula.',zh:'结束时间必须晚于开始时间。'},
  fDone:{en:'Thank you. Your request has been received and will appear on the calendar once approved. It is shown on your calendar now as “Awaiting approval”.',ms:'Terima kasih. Permohonan anda telah diterima dan akan dipaparkan dalam kalendar selepas diluluskan. Ia kini dipaparkan dalam kalendar anda sebagai “Menunggu kelulusan”.',zh:'谢谢！申请已收到，审核通过后将刊登于行事历。目前在您的行事历中显示为“待审核”。'},
- fProto:{en:'Live demo: your request goes to the church admins for approval. Church admins can review requests in the <a href="https://tjc-demo-admin.jeremy-defiry.workers.dev/?tab=requests">admin area</a>.',ms:'Prototaip: permohonan disimpan pada peranti ini sahaja dan belum dihantar ke mana-mana.',zh:'原型说明：申请仅保存在此设备，尚未实际发送。'},
+ fProto:{en:'Live demo: your request goes to the church admins for approval. Church admins can review requests in the <a href="https://tjc-demo-admin.eisb.workers.dev/?tab=requests">admin area</a>.',ms:'Prototaip: permohonan disimpan pada peranti ini sahaja dan belum dihantar ke mana-mana.',zh:'原型说明：申请仅保存在此设备，尚未实际发送。'},
  mon:{en:['January','February','March','April','May','June','July','August','September','October','November','December'],ms:['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'],zh:['一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月']},
  wd:{en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],ms:['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'],zh:['日','一','二','三','四','五','六']}
 };
