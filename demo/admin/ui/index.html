@@ -19,7 +19,7 @@ nav button{background:none;border:0;border-bottom:3px solid transparent;padding:
 nav button.on{border-color:var(--teal);color:var(--navy);font-weight:600}.badge{background:var(--red);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;margin-left:4px}
 main{max-width:1180px;margin:0 auto;padding:20px}
 .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.bar input,.bar select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px}
-.bar input{flex:1;min-width:200px}
+.bar input{flex:1;min-width:200px;width:auto}.bar select{width:auto}
 .btn{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:14px;cursor:pointer;font-weight:600}
 .btn.navy{background:var(--navy)}.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}.btn.red{background:var(--red)}.btn.green{background:var(--green)}
 .btn:disabled{opacity:.5;cursor:default}
@@ -47,7 +47,24 @@ textarea{min-height:80px;resize:vertical}
 .st.pending{color:var(--amber)}.st.approved{color:var(--green)}.st.rejected{color:var(--red)}
 .empty{background:#fff;border-radius:12px;padding:30px;text-align:center;color:var(--grey)}
 .help{background:#FFF8E1;border:1px solid #F5D77A;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:13px}
-@media(max-width:760px){.grid{grid-template-columns:1fr}.sheet{margin:0;border-radius:0}td.hide,th.hide{display:none}}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:4px 0 8px}
+.gaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-bottom:14px}
+.gap{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 11px;cursor:pointer;text-align:left;font-family:inherit;position:relative;overflow:hidden}
+.gap:hover{border-color:var(--teal)}.gap.on{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy) inset}
+.gap .l{font-size:12px;color:#4b5563;font-weight:600;display:block}.gap b{font-size:22px;color:var(--navy);line-height:1.2;display:block}.gap b small{font-size:12px;color:var(--grey);font-weight:500}
+.gap .bar2{height:4px;background:#E7ECF3;border-radius:3px;margin-top:5px}.gap .bar2 i{display:block;height:4px;border-radius:3px;background:var(--green)}
+.gap.all b{color:var(--green)}.gap .hint{font-size:11px;color:var(--grey)}
+.showing{font-size:13px;color:var(--grey);margin:-4px 0 8px}.showing a{color:var(--teal);cursor:pointer;font-weight:600}
+.tw{overflow-x:auto;border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+table.ck td.c,table.ck th.c{text-align:center;padding:9px 4px;font-size:11px;width:62px}
+table.ck td.c span{display:inline-block;width:24px;height:24px;line-height:24px;border-radius:50%;font-weight:700;font-size:13px}
+.legend .y,table.ck .y{color:var(--green);background:#E8F5E9}.legend .n,table.ck .n{color:var(--red);background:#FDECEA;cursor:pointer}
+table.ck .n:hover{background:var(--red);color:#fff}.legend span{display:inline-block;width:20px;text-align:center;border-radius:50%;font-weight:700}
+.legend{font-size:12px;color:var(--grey);margin-top:8px}
+.thumb{width:64px;height:44px;border-radius:6px;background:#E7ECF3 center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#9AA3AE;font-size:10px;cursor:pointer}
+.pct{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#374151}.pct i{flex:0 0 54px;height:6px;background:#E7ECF3;border-radius:3px;position:relative}.pct i b{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.flash{animation:fl 1.6s ease-out}@keyframes fl{0%,40%{box-shadow:0 0 0 4px #F5B700}100%{box-shadow:0 0 0 0 transparent}}
+@media(max-width:760px){.th-ph,td.tph{display:none}.grid{grid-template-columns:1fr}.sheet{margin:0;border-radius:0}td.hide,th.hide{display:none}}
 </style>
 </head>
 <body>
@@ -57,9 +74,14 @@ textarea{min-height:80px;resize:vertical}
 <main>
 <section id="t-churches">
   <div class="help">This is a <b>live demo</b>. Changes you save here appear on the public website straight away. Feel free to try adding, editing and removing branches.</div>
-  <div class="bar"><input id="q" placeholder="Search name, subzone or KodLokasi"><select id="fz"><option value="">All zones</option></select>
+  <div class="eyebrow">What's missing</div>
+  <div class="gaps" id="gaps"></div>
+  <div class="bar"><input id="q" placeholder="Search name, subzone, KodLokasi or ID"><select id="fz"><option value="">All zones</option></select>
+    <select id="srt"><option value="no">Sort: No.</option><option value="least">Sort: least complete first</option><option value="name">Sort: name A–Z</option></select>
     <button class="btn ghost" id="fill" style="display:none"></button><button class="btn" id="add">+ Add branch</button></div>
-  <table><thead><tr><th>No.</th><th>Name</th><th class="hide">Type</th><th class="hide">Zone</th><th>KodLokasi</th><th class="hide">Photo</th><th></th></tr></thead><tbody id="list"></tbody></table>
+  <div class="showing" id="showing"></div>
+  <div class="tw"><table class="ck"><thead><tr><th class="th-ph">Photo</th><th>No.</th><th>Branch</th><th class="hide">Complete</th><th class="c" title="Photo">Photo</th><th class="c" title="Map pin">Map pin</th><th class="c" title="KodLokasi">KodLokasi</th><th class="c" title="Address">Address</th><th class="c" title="Service times">Service times</th><th class="c" title="Contact">Contact</th><th class="c" title="Social links">Social links</th><th class="c" title="Extra info">Extra info</th><th></th></tr></thead><tbody id="list"></tbody></table></div>
+  <div class="legend"><span class="y">✓</span> filled &nbsp; <span class="n">✗</span> missing &mdash; click a ✗ to open that branch at the missing field.</div>
 </section>
 <section id="t-requests" hidden><div class="help">Requests sent by branches from the website’s Calendar page. Approve to publish on the calendar, or reject.</div><div id="reqs" class="cards"></div></section>
 <section id="t-events" hidden>
@@ -122,12 +144,30 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.query
 ZONES.forEach(z=>{$('#fz').insertAdjacentHTML('beforeend',`<option>${z}</option>`);$('#f-zone').insertAdjacentHTML('beforeend',`<option>${z}</option>`)});
 async function loadChurches(){CH=await api('/api/churches');draw();const n=CH.filter(c=>c.lat&&!c.kodlokasi).length;const f=$('#fill');f.style.display=n?'':'none';f.textContent=`Fill missing KodLokasi codes (${n})`;
   $('#e-site').innerHTML='<option value="">Choose a branch</option>'+CH.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<option value="${c.id}">${esc(c.name)} (${esc(c.zone)})</option>`).join('')}
-function draw(){const q=$('#q').value.trim().toLowerCase(),z=$('#fz').value;
-  const rows=CH.filter(c=>(!z||c.zone===z)&&(!q||[c.name,c.subzone,c.kodlokasi,c.id].join(' ').toLowerCase().includes(q)));
-  $('#list').innerHTML=rows.map(c=>`<tr><td>${c.no}</td><td><b>${esc(c.name)}</b><div class="muted">${esc(c.subzone||'')}</div></td><td class="hide">${esc(c.type)}</td><td class="hide"><span class="pill">${esc(c.zone)}</span></td>
-   <td class="mono">${c.kodlokasi?esc(c.kodlokasi):c.lat?'<span class="warn">to fill</span>':'<span class="warn">no location</span>'}</td><td class="hide">${c.photo?'✓':'<span class="muted">–</span>'}</td>
-   <td><button class="btn ghost" onclick="edit('${c.id}')">Edit</button></td></tr>`).join('')||'<tr><td colspan="7" class="muted">No branches match.</td></tr>'}
-$('#q').oninput=draw;$('#fz').onchange=draw;
+const CHK=[['photo','Photo',c=>!!c.photo],['pin','Map pin',c=>c.lat!=null&&c.lat!==''],['kod','KodLokasi',c=>!!c.kodlokasi],['address','Address',c=>!!(c.address||'').trim()],
+  ['svc','Service times',c=>{try{return JSON.parse(c.services||'[]').some(x=>(x.when||'').trim())}catch(e){return false}}],['contact','Contact number',c=>!!(c.contact||'').trim()],
+  ['social','Social links',c=>{try{return JSON.parse(c.social||'[]').length>0}catch(e){return false}}],['info','Additional info',c=>!!(c.info||'').trim()]];
+let gap='';
+const score=c=>CHK.filter(k=>k[2](c)).length;
+function drawGaps(){const base=CH.filter(c=>!$('#fz').value||c.zone===$('#fz').value),n=base.length;
+  const done=base.filter(c=>score(c)===CHK.length).length;
+  $('#gaps').innerHTML=`<button class="gap all ${gap==='done'?'on':''}" data-g="done"><span class="l">Complete</span><b>${done}<small> / ${n}</small></b><div class="bar2"><i style="width:${n?done/n*100:0}%"></i></div></button>`+
+   CHK.map(([k,l,f])=>{const miss=base.filter(c=>!f(c)).length;return `<button class="gap ${gap===k?'on':''}" data-g="${k}"><span class="l">No ${l==='KodLokasi'?l:l.toLowerCase()}</span><b>${miss}<small> / ${n}</small></b><div class="bar2"><i style="width:${n?(n-miss)/n*100:0}%"></i></div></button>`}).join('');
+  document.querySelectorAll('.gap').forEach(b=>b.onclick=()=>{gap=gap===b.dataset.g?'':b.dataset.g;draw()})}
+function draw(){drawGaps();const q=$('#q').value.trim().toLowerCase(),z=$('#fz').value,srt=$('#srt').value;
+  let rows=CH.filter(c=>(!z||c.zone===z)&&(!q||[c.name,c.subzone,c.kodlokasi,c.id].join(' ').toLowerCase().includes(q)));
+  if(gap==='done')rows=rows.filter(c=>score(c)===CHK.length);else if(gap){const f=CHK.find(k=>k[0]===gap)[2];rows=rows.filter(c=>!f(c))}
+  if(srt==='least')rows.sort((a,b)=>score(a)-score(b)||a.no-b.no);else if(srt==='name')rows.sort((a,b)=>a.name.localeCompare(b.name));
+  const gl=gap==='done'?'complete':gap?'missing '+(gap==='kod'?'KodLokasi':CHK.find(k=>k[0]===gap)[1].toLowerCase()):'';
+  $('#showing').innerHTML=`Showing ${rows.length} branch${rows.length===1?'':'es'}${gl?' '+gl:''}${z?' in '+esc(z):''}${gap?' · <a id="clr">show all</a>':''}`;
+  if($('#clr'))$('#clr').onclick=()=>{gap='';draw()};
+  $('#list').innerHTML=rows.map(c=>{const sc=score(c),pc=Math.round(sc/CHK.length*100),col=pc===100?'var(--green)':pc>=50?'var(--amber)':'var(--red)';
+   return `<tr><td class="tph"><div class="thumb" onclick="edit('${c.id}','photo')" style="${c.photo?`background-image:url('${photoUrl(c.photo)}')`:''}">${c.photo?'':'no photo'}</div></td><td>${c.no}</td>
+   <td><b>${esc(c.name)}</b><div class="muted">${esc(c.zone)}${c.subzone?' · '+esc(c.subzone):''}${c.kodlokasi?' · <span class="mono">'+esc(c.kodlokasi)+'</span>':''}</div></td>
+   <td class="hide"><div class="pct"><i><b style="width:${pc}%;background:${col}"></b></i>${sc}/${CHK.length}</div></td>
+   ${CHK.map(([k,l,f])=>`<td class="c">${f(c)?'<span class="y" title="'+l+'">✓</span>':`<span class="n" title="Add ${l.toLowerCase()}" onclick="edit('${c.id}','${k}')">✗</span>`}</td>`).join('')}
+   <td><button class="btn ghost" onclick="edit('${c.id}')">Edit</button></td></tr>`}).join('')||'<tr><td colspan="13" class="muted">No branches match.</td></tr>'}
+$('#q').oninput=draw;$('#fz').onchange=draw;$('#srt').onchange=draw;
 $('#fill').onclick=async()=>{const b=$('#fill');b.disabled=true;b.textContent='Filling…';try{const r=await api('/api/kod/fill',{method:'POST',body:'{}'});alert(`Filled ${r.filled} code(s).`+(r.errors.length?'\n\nProblems:\n'+r.errors.join('\n'):''))}catch(e){alert(e.message)}b.disabled=false;loadChurches()};
 
 function svcRow(s={}){const d=document.createElement('div');d.className='r';d.innerHTML=`<input type="text" placeholder="When, e.g. Sat 9.00am - 11.00am" value="${esc(s.when)}"><input type="text" placeholder="Service, e.g. Sabbath Service" value="${esc(s.service)}"><button class="x" type="button" title="Remove">×</button>`;d.querySelector('button').onclick=()=>d.remove();$('#svc').appendChild(d)}
@@ -156,7 +196,10 @@ function openEditor(c){cur=c;$('#edm').className='msg';$('#edt').textContent=c.i
       L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19}).addTo(emap);emap.on('click',e=>setLoc(e.latlng.lat,e.latlng.lng))}
     emap.invalidateSize();if(pin){pin.remove();pin=null}
     if(c.lat){setLoc(c.lat,c.lon,true);emap.setView([c.lat,c.lon],16)}else{$('#f-ll').value='';emap.setView([5.6,116.6],7)}},50)}
-window.edit=id=>openEditor(CH.find(c=>c.id===id));
+const FOCUS={photo:'#phfile',pin:'#emap',kod:'#f-kod',address:'#f-address',svc:'#svc',contact:'#f-contact',social:'#soc',info:'#f-info'};
+window.edit=(id,field)=>{openEditor(CH.find(c=>c.id===id));if(field&&FOCUS[field])setTimeout(()=>{let el=$(FOCUS[field]);if(field==='social'&&!$('#soc').children.length){socRow();el=$('#soc .r input')}
+  const box=el.closest('.full,.grid>div')||el;box.scrollIntoView({behavior:'smooth',block:'center'});box.classList.remove('flash');void box.offsetWidth;box.classList.add('flash');
+  if(field==='svc')el=$('#svc input');if(el&&el.focus&&field!=='pin'&&field!=='photo')el.focus({preventScroll:true})},250)};
 $('#add').onclick=()=>openEditor({});$('#cancel').onclick=()=>$('#ed').classList.remove('on');
 
 $('#phfile').onchange=()=>{const f=$('#phfile').files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=async()=>{const sc=Math.min(1,1600/Math.max(im.width,im.height));const cv=document.createElement('canvas');cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
