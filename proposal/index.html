@@ -328,11 +328,12 @@ table.cm td.nt{font-size:12.5px;color:#4A5568;min-width:180px}
 .ck.y{background:#E3F4E8;color:#2E7D32}.ck.n{background:#F3F4F6;color:#9AA3AE}.ck.h{background:#FFF1DB;color:#B26A00;padding:0 8px;font-weight:600;font-size:11.5px;white-space:nowrap}
 .klt{font-weight:600;color:var(--teal);text-decoration:none;font-size:12.5px;white-space:nowrap}
 .iss td{font-size:14px}
+.cdown{font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:1px 10px}.cdown b{color:#FFD45C}.cdown.over b{color:#FF8A80}@media(max-width:760px){.cdown .cl,.cdown .ss{display:none}#topbar a[data-k]{display:none}#topbar .lang button{white-space:nowrap;padding:3px 7px;font-size:10.5px}#topbar .wrap{gap:8px}.cdown{padding:1px 7px;font-size:11px}}
 </style>
 </head>
 <body>
 <div id="proto"><div class="wrap"><b id="t-banner"></b><span class="sp"></span><a href="#/review" id="t-review"></a><a id="t-official" href="https://ga.tjcsabah.com/" target="_blank" rel="noopener"></a></div></div>
-<div id="topbar"><div class="wrap"><div class="lang" role="group" aria-label="Language"><button data-l="en">ENGLISH</button><button data-l="ms">BAHASA MELAYU</button><button data-l="zh">中文</button></div><span class="sp"></span><a href="#/disclaimer" data-k="disclaimer"></a><a href="#/contact" data-k="contact"></a></div></div>
+<div id="topbar"><div class="wrap"><div class="lang" role="group" aria-label="Language"><button data-l="en">ENGLISH</button><button data-l="ms">BAHASA MELAYU</button><button data-l="zh">中文</button></div><span class="sp"></span><span class="cdown" title="This demo website expires on 23 Dec 2026, 11.59pm (Malaysia time)"></span><a href="#/disclaimer" data-k="disclaimer"></a><a href="#/contact" data-k="contact"></a></div></div>
 <header><div class="wrap">
   <a class="brand" href="#/home"><img src="assets/logo.svg?v=3" alt="Gereja Yesus Benar" width="335" height="38"><div class="brandtxt"><b id="t-site"></b><span id="t-sub"></span></div></a>
   <button id="burger" aria-label="Menu">&#9776;</button>
@@ -500,5 +501,6 @@ function init(){chrome();document.documentElement.lang={en:'en',ms:'ms',zh:'zh-H
 <script src="calendar.js"></script>
 <script src="review.js"></script>
 <script>init();document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeV();evClose()}})</script>
+<script>(function(){const END=new Date('2026-12-23T23:59:00+08:00');function f(){const ms=END-Date.now();const els=document.querySelectorAll('.cdown');if(ms<=0){els.forEach(e=>{e.classList.add('over');e.innerHTML='<b>Demo ended</b>'});return}const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3),p=n=>String(n).padStart(2,'0');els.forEach(e=>e.innerHTML='<span class="cl">Demo ends in</span> <b>'+d+'d '+p(h)+'h '+p(m)+'m<span class="ss"> '+p(s)+'s</span></b>');setTimeout(f,1000)}document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f):f()})();</script>
 </body>
 </html>
