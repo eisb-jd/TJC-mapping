@@ -10,7 +10,7 @@
   "kv_namespaces": [ { "binding": "MEDIA", "id": "b3cf8c6cc53d43ceaf8c8478aaf9b48c" } ],
   "vars": {
     "ALLOWED_EMAILS": "jeremy.defiry@earthinfo.com.my,emilly.tee@tjc.org.my,malikintjc@gmail.com",
-    "PUBLIC_URL": ""
+    "PUBLIC_URL": "https://tjc-demo.jeremy-defiry.workers.dev"
   },
   // KL_API_KEY is a secret: add it in the Cloudflare dashboard, never in this file.
   "workers_dev": true
