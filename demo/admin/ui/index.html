@@ -55,7 +55,7 @@ textarea{min-height:80px;resize:vertical}
 .gap .bar2{height:4px;background:#E7ECF3;border-radius:3px;margin-top:5px}.gap .bar2 i{display:block;height:4px;border-radius:3px;background:var(--green)}
 .gap.all b{color:var(--green)}.gap .hint{font-size:11px;color:var(--grey)}
 .showing{font-size:13px;color:var(--grey);margin:-4px 0 8px}.showing a{color:var(--teal);cursor:pointer;font-weight:600}
-.tw{border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.05)}table.ck{overflow:visible}table.ck thead th{position:sticky;top:var(--stick,100px);z-index:5;box-shadow:0 1px 0 var(--line)}@media(max-width:1000px){header,nav{position:static!important}.tw{overflow:auto;max-height:calc(100vh - 40px)}table.ck thead th{top:0}}@media(max-width:600px){header .brand img{height:22px}header .ttl{font-size:15px;padding-left:10px}header .demo{display:none}header a.back{padding:6px 10px;font-size:12px}#topbar>span:first-child{display:none}}
+.tw{border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.05)}table.ck{overflow:visible}table.ck thead th{position:sticky;top:var(--stick2,280px);z-index:5;box-shadow:0 1px 0 var(--line)}th .sh{display:none}@media(max-width:1000px){header,nav{position:static!important}}@media(max-width:760px){th .lg{display:none}th .sh{display:inline}.tno,.ted{display:none}main{padding:12px 8px}td.tnm{cursor:pointer;font-size:12.5px;padding:7px 4px;max-width:118px;word-break:normal;overflow-wrap:break-word}td.tnm .muted{font-size:10.5px}td.tnm .mono{display:none}table.ck th{padding:8px 4px}table.ck td.c,table.ck th.c{width:29px;padding:6px 0;font-size:9.5px;letter-spacing:0}table.ck td.c span{width:22px;height:22px;line-height:22px;font-size:11px}.legend::after{content:' Tap a branch name to edit it.'}}@media(max-width:600px){header .brand img{height:22px}header .ttl{font-size:15px;padding-left:10px}header .demo{display:none}header a.back{padding:6px 10px;font-size:12px;white-space:nowrap}header .lg2{display:none}header{padding:10px 12px;gap:10px}#topbar>span:first-child{display:none}}
 table.ck td.c,table.ck th.c{text-align:center;padding:9px 4px;font-size:11px;width:62px}
 table.ck td.c span{display:inline-block;width:24px;height:24px;line-height:24px;border-radius:50%;font-weight:700;font-size:13px}
 .legend .y,table.ck .y{color:var(--green);background:#E8F5E9}.legend .n,table.ck .n{color:var(--red);background:#FDECEA;cursor:pointer}
@@ -64,23 +64,26 @@ table.ck .n:hover{background:var(--red);color:#fff}.legend span{display:inline-b
 .thumb{width:64px;height:44px;border-radius:6px;background:#E7ECF3 center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#9AA3AE;font-size:10px;cursor:pointer}
 .pct{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#374151}.pct i{flex:0 0 54px;height:6px;background:#E7ECF3;border-radius:3px;position:relative}.pct i b{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
 .flash{animation:fl 1.6s ease-out}@keyframes fl{0%,40%{box-shadow:0 0 0 4px #F5B700}100%{box-shadow:0 0 0 0 transparent}}
+.help ul{margin:0;padding-left:18px}.help li{margin:2px 0}.help a{color:var(--teal)}.cdown{color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:1px 10px}.cdown b{color:#FFD45C}.cdown.over b{color:#FF8A80}.fbox{position:sticky;top:var(--stick,100px);z-index:7;background:var(--bg);padding:8px 0 2px;margin-top:-8px}.fbox .gaps{margin-bottom:10px}.fbox .gap{padding:6px 10px}.fbox .gap b{font-size:19px}.fbox .bar{margin-bottom:8px}@media(max-width:1000px){.fbox{top:0}.fbox .gaps{display:flex;overflow-x:auto;gap:6px}.fbox .gap{flex:0 0 104px}.fbox .gap .l{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fbox .gaps{margin-bottom:6px}.fbox .bar{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:4px}.fbox .bar input{grid-column:1/-1;min-width:0}.fbox .bar select,.fbox .bar .btn{font-size:12.5px;padding:6px 8px;min-width:0}.fbox .eyebrow{display:none}#me{display:none}.cdown .cl,.cdown .ss{display:none}}
 @media(max-width:760px){.th-ph,td.tph{display:none}.grid{grid-template-columns:1fr}.sheet{margin:0;border-radius:0}td.hide,th.hide{display:none}}
 </style>
 </head>
 <body>
-<div id="topbar"><span>Church admin area · only signed-in admins can see this page</span><span class="sp"></span><span class="me" id="me"></span><a href="/cdn-cgi/access/logout">Sign out</a></div>
-<header><a class="brand" id="home" href="#"><img src="logo-white.svg" alt="Gereja Yesus Benar"></a><span class="ttl">Admin</span><span class="demo">LIVE DEMO</span><span class="sp"></span><a class="back" id="live" href="#">&lsaquo; Back to website</a></header>
+<div id="topbar"><span>Church admin area · only signed-in admins can see this page</span><span class="sp"></span><span class="cdown" title="This website expires on 23 Dec 2026, 11.59pm (Malaysia time)"></span><span class="me" id="me"></span><a href="/cdn-cgi/access/logout">Sign out</a></div>
+<header><a class="brand" id="home" href="#"><img src="logo-white.svg" alt="Gereja Yesus Benar"></a><span class="ttl">Admin</span><span class="demo">LIVE DEMO</span><span class="sp"></span><a class="back" id="live" href="#">&lsaquo; <span class="lg2">Back to </span>website</a></header>
 <nav><button data-t="churches" class="on">Church locations</button><button data-t="requests">Event requests <span class="badge" id="nreq" style="display:none"></span></button><button data-t="events">Calendar events</button><button data-t="activity">Activity</button></nav>
 <main>
 <section id="t-churches">
-  <div class="help">This is a <b>live demo</b>. Changes you save here appear on the public website straight away. Feel free to try adding, editing and removing branches.</div>
-  <div class="eyebrow">What's missing</div>
+  <div class="help"><ul>
+    <li>This is a <b>demo</b> for trying out the church directory editor. Feel free to add, edit and remove branches &mdash; nothing here changes the church&rsquo;s official website.</li>
+    <li>Any change you save here is shown in the <a class="atl" href="#" target="_blank" rel="noopener"><b>Church Location Atlas</b> &#8599;</a> immediately.</li></ul></div>
+  <div class="fbox" id="fbox"><div class="eyebrow">What's missing</div>
   <div class="gaps" id="gaps"></div>
   <div class="bar"><input id="q" placeholder="Search name, subzone, KodLokasi or ID"><select id="fz"><option value="">All zones</option></select>
     <select id="srt"><option value="no">Sort: No.</option><option value="least">Sort: least complete first</option><option value="name">Sort: name A–Z</option></select>
     <button class="btn ghost" id="fill" style="display:none"></button><button class="btn" id="add">+ Add branch</button></div>
-  <div class="showing" id="showing"></div>
-  <div class="tw"><table class="ck"><thead><tr><th class="th-ph">Photo</th><th>No.</th><th>Branch</th><th class="hide">Complete</th><th class="c" title="Photo">Photo</th><th class="c" title="Map pin">Map pin</th><th class="c" title="KodLokasi">KodLokasi</th><th class="c" title="Address">Address</th><th class="c" title="Service times">Service times</th><th class="c" title="Contact">Contact</th><th class="c" title="Social links">Social links</th><th class="c" title="Extra info">Extra info</th><th></th></tr></thead><tbody id="list"></tbody></table></div>
+  <div class="showing" id="showing"></div></div>
+  <div class="tw"><table class="ck"><thead><tr><th class="th-ph">Photo</th><th class="tno">No.</th><th>Branch</th><th class="hide">Complete</th><th class="c" title="Photo"><span class="lg">Photo</span><span class="sh">Pic</span></th><th class="c" title="Map pin"><span class="lg">Map pin</span><span class="sh">Pin</span></th><th class="c" title="KodLokasi"><span class="lg">KodLokasi</span><span class="sh">Kod</span></th><th class="c" title="Address"><span class="lg">Address</span><span class="sh">Addr</span></th><th class="c" title="Service times"><span class="lg">Service times</span><span class="sh">Svc</span></th><th class="c" title="Contact"><span class="lg">Contact</span><span class="sh">Tel</span></th><th class="c" title="Social links"><span class="lg">Social links</span><span class="sh">Soc</span></th><th class="c" title="Extra info"><span class="lg">Extra info</span><span class="sh">Info</span></th><th></th></tr></thead><tbody id="list"></tbody></table></div>
   <div class="legend"><span class="y">✓</span> filled &nbsp; <span class="n">✗</span> missing &mdash; click a ✗ to open that branch at the missing field.</div>
 </section>
 <section id="t-requests" hidden><div class="help">Requests sent by branches from the website’s Calendar page. Approve to publish on the calendar, or reject.</div><div id="reqs" class="cards"></div></section>
@@ -162,11 +165,11 @@ function draw(){drawGaps();const q=$('#q').value.trim().toLowerCase(),z=$('#fz')
   $('#showing').innerHTML=`Showing ${rows.length} branch${rows.length===1?'':'es'}${gl?' '+gl:''}${z?' in '+esc(z):''}${gap?' · <a id="clr">show all</a>':''}`;
   if($('#clr'))$('#clr').onclick=()=>{gap='';draw()};
   $('#list').innerHTML=rows.map(c=>{const sc=score(c),pc=Math.round(sc/CHK.length*100),col=pc===100?'var(--green)':pc>=50?'var(--amber)':'var(--red)';
-   return `<tr><td class="tph"><div class="thumb" onclick="edit('${c.id}','photo')" style="${c.photo?`background-image:url('${photoUrl(c.photo)}')`:''}">${c.photo?'':'no photo'}</div></td><td>${c.no}</td>
-   <td><b>${esc(c.name)}</b><div class="muted">${esc(c.zone)}${c.subzone?' · '+esc(c.subzone):''}${c.kodlokasi?' · <span class="mono">'+esc(c.kodlokasi)+'</span>':''}</div></td>
+   return `<tr><td class="tph"><div class="thumb" onclick="edit('${c.id}','photo')" style="${c.photo?`background-image:url('${photoUrl(c.photo)}')`:''}">${c.photo?'':'no photo'}</div></td><td class="tno">${c.no}</td>
+   <td class="tnm" onclick="if(innerWidth<=760)edit('${c.id}')"><b>${esc(c.name)}</b><div class="muted">${esc(c.zone)}${c.subzone?' · '+esc(c.subzone):''}${c.kodlokasi?' · <span class="mono">'+esc(c.kodlokasi)+'</span>':''}</div></td>
    <td class="hide"><div class="pct"><i><b style="width:${pc}%;background:${col}"></b></i>${sc}/${CHK.length}</div></td>
    ${CHK.map(([k,l,f])=>`<td class="c">${f(c)?'<span class="y" title="'+l+'">✓</span>':`<span class="n" title="Add ${l.toLowerCase()}" onclick="edit('${c.id}','${k}')">✗</span>`}</td>`).join('')}
-   <td><button class="btn ghost" onclick="edit('${c.id}')">Edit</button></td></tr>`}).join('')||'<tr><td colspan="13" class="muted">No branches match.</td></tr>'}
+   <td class="ted"><button class="btn ghost" onclick="edit('${c.id}')">Edit</button></td></tr>`}).join('')||'<tr><td colspan="13" class="muted">No branches match.</td></tr>'}
 $('#q').oninput=draw;$('#fz').onchange=draw;$('#srt').onchange=draw;
 $('#fill').onclick=async()=>{const b=$('#fill');b.disabled=true;b.textContent='Filling…';try{const r=await api('/api/kod/fill',{method:'POST',body:'{}'});alert(`Filled ${r.filled} code(s).`+(r.errors.length?'\n\nProblems:\n'+r.errors.join('\n'):''))}catch(e){alert(e.message)}b.disabled=false;loadChurches()};
 
@@ -242,11 +245,14 @@ $('#evsave').onclick=async()=>{const b={title:$('#e-title').value,s:$('#e-s').va
 
 async function loadAudit(){const a=await api('/api/audit');$('#aud').innerHTML=a.map(x=>`<tr><td>${new Date(x.at).toLocaleString('en-GB')}</td><td>${esc(x.who)}</td><td>${esc(x.action)}</td><td>${esc(x.target)} ${esc(x.detail||'')}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">No activity yet.</td></tr>'}
 
-const setStick=()=>{const h=document.querySelector('header').offsetHeight+document.querySelector('nav').offsetHeight;document.documentElement.style.setProperty('--stick',h+'px');document.querySelector('nav').style.top=document.querySelector('header').offsetHeight+'px'};addEventListener('resize',setStick);setStick();
-(async()=>{try{const me=await api('/api/me');PUB=me.publicUrl;$('#me').textContent=me.email;if(PUB){$('#live').href=PUB+'/proposal/#/home';$('#home').href=PUB+'/proposal/#/home'}else $('#live').style.display='none';await loadChurches();loadEvents();
+const setStick=()=>{const hh=document.querySelector('header').offsetHeight,h=innerWidth<=1000?0:hh+document.querySelector('nav').offsetHeight,fb=$('#fbox').offsetHeight,R=document.documentElement.style;
+  R.setProperty('--stick',h+'px');R.setProperty('--stick2',(h+fb-2)+'px');R.setProperty('--fh',fb+'px');document.querySelector('nav').style.top=hh+'px'};
+addEventListener('resize',setStick);setStick();new ResizeObserver(setStick).observe($('#fbox'));
+(async()=>{try{const me=await api('/api/me');PUB=me.publicUrl;$('#me').textContent=me.email;if(PUB){$('#live').href=PUB+'/proposal/#/home';document.querySelectorAll('.atl').forEach(a=>a.href=PUB+'/#directory');$('#home').href=PUB+'/proposal/#/home'}else $('#live').style.display='none';await loadChurches();loadEvents();
   const q=new URLSearchParams(location.search);const ed=q.get('edit'),tab=q.get('tab');
   if(ed&&CH.find(c=>c.id===ed))edit(ed);else if(tab){const b=document.querySelector(`nav button[data-t="${tab}"]`);if(b)b.click()}
   if(ed||tab)history.replaceState(null,'',location.pathname)}catch(e){document.querySelector('main').innerHTML='<div class="empty">'+esc(e.message)+'</div>'}})();
 </script>
+<script>(function(){const END=new Date('2026-12-23T23:59:00+08:00');function f(){const ms=END-Date.now();const els=document.querySelectorAll('.cdown');if(ms<=0){els.forEach(e=>{e.classList.add('over');e.innerHTML='<b>Website expired</b>'});return}const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3),p=n=>String(n).padStart(2,'0');els.forEach(e=>e.innerHTML='<span class="cl">Website expires in</span> <b>'+d+'d '+p(h)+'h '+p(m)+'m<span class="ss"> '+p(s)+'s</span></b>');setTimeout(f,1000)}f()})();</script>
 </body>
 </html>
