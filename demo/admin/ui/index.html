@@ -82,11 +82,14 @@ table.ck .n:hover{background:var(--red);color:#fff}.legend span{display:inline-b
   <div class="gaps" id="gaps"></div>
   <div class="bar"><input id="q" placeholder="Search name, subzone, KodLokasi or ID"><select id="fz"><option value="">All zones</option></select>
     <select id="srt"><option value="no">Sort: No.</option><option value="least">Sort: least complete first</option><option value="name">Sort: name A–Z</option></select>
-    <button class="btn ghost" id="fill" style="display:none"></button><button class="btn" id="add">+ Add branch</button></div>
+    <button class="btn ghost" id="fill" style="display:none"></button><button class="btn ghost" id="bin" style="display:none"></button><button class="btn" id="add">+ Add branch</button></div>
   <div class="showing" id="showing"></div></div>
   <div class="tw"><table class="ck"><thead><tr><th class="th-ph">Photo</th><th class="tno">No.</th><th>Branch</th><th class="hide">Complete</th><th class="c" title="Photo"><span class="lg">Photo</span><span class="sh">Pic</span></th><th class="c" title="Map pin"><span class="lg">Map pin</span><span class="sh">Pin</span></th><th class="c" title="KodLokasi"><span class="lg">KodLokasi</span><span class="sh">Kod</span></th><th class="c" title="Address"><span class="lg">Address</span><span class="sh">Addr</span></th><th class="c" title="Service times"><span class="lg">Service times</span><span class="sh">Svc</span></th><th class="c" title="Contact"><span class="lg">Contact</span><span class="sh">Tel</span></th><th class="c" title="Social links"><span class="lg">Social links</span><span class="sh">Soc</span></th><th class="c" title="Extra info"><span class="lg">Extra info</span><span class="sh">Info</span></th><th></th></tr></thead><tbody id="list"></tbody></table></div>
   <div class="legend"><span class="y">✓</span> filled &nbsp; <span class="n">✗</span> missing &mdash; click a ✗ to open that branch at the missing field.</div>
 </section>
+<div class="panel" id="binp"><div class="sheet" style="max-width:720px"><h2>Deleted branches</h2><div class="muted">Deleted branches are hidden from the website and the atlas. Restore one to bring back its page, map pin and all its details.</div>
+  <div class="msg" id="binm"></div><table style="margin-top:14px"><thead><tr><th class="hide">Photo</th><th>Branch</th><th class="hide">Deleted</th><th></th></tr></thead><tbody id="binl"></tbody></table>
+  <div class="foot"><span></span><button class="btn ghost" id="binx" type="button">Close</button></div></div></div>
 <section id="t-requests" hidden><div class="help">Requests sent by branches from the website’s Calendar page. Approve to publish on the calendar, or reject.</div><div id="reqs" class="cards"></div></section>
 <section id="t-events" hidden>
   <div class="bar"><span class="muted" style="flex:1">Approved events shown on the website calendar (in addition to the sample events).</span><button class="btn" id="addev">+ Add event</button></div>
@@ -146,7 +149,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.query
 
 /* churches */
 ZONES.forEach(z=>{$('#fz').insertAdjacentHTML('beforeend',`<option>${z}</option>`);$('#f-zone').insertAdjacentHTML('beforeend',`<option>${z}</option>`)});
-async function loadChurches(){CH=await api('/api/churches');draw();const n=CH.filter(c=>c.lat&&!c.kodlokasi).length;const f=$('#fill');f.style.display=n?'':'none';f.textContent=`Fill missing KodLokasi codes (${n})`;
+async function loadChurches(){CH=await api('/api/churches');draw();await loadBin();const n=CH.filter(c=>c.lat&&!c.kodlokasi).length;const f=$('#fill');f.style.display=n?'':'none';f.textContent=`Fill missing KodLokasi codes (${n})`;
   $('#e-site').innerHTML='<option value="">Choose a branch</option>'+CH.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<option value="${c.id}">${esc(c.name)} (${esc(c.zone)})</option>`).join('')}
 const CHK=[['photo','Photo',c=>!!c.photo],['pin','Map pin',c=>c.lat!=null&&c.lat!==''],['kod','KodLokasi',c=>!!c.kodlokasi],['address','Address',c=>!!(c.address||'').trim()],
   ['svc','Service times',c=>{try{return JSON.parse(c.services||'[]').some(x=>(x.when||'').trim())}catch(e){return false}}],['contact','Contact number',c=>!!(c.contact||'').trim()],
@@ -232,7 +235,15 @@ $('#save').onclick=async()=>{const ll=$('#f-ll').value.split(',').map(Number);
     const id=cur.id||r.id;await loadChurches();openEditor(CH.find(c=>c.id===id));msg($('#edm'),'Saved and published.',true);
     if(PUB){$('#edm').insertAdjacentHTML('beforeend',` <a href="${PUB.replace(/\/$/,'')}/#${id}" target="_blank" rel="noopener">View the page ↗</a>`)}}
   catch(e){msg($('#edm'),e.message)}$('#save').disabled=false};
-$('#del').onclick=async()=>{if(!cur.id||!confirm(`Delete “${cur.name}” from the website? This removes its page and map pin.`))return;try{await api('/api/churches/'+cur.id,{method:'DELETE'});$('#ed').classList.remove('on');loadChurches()}catch(e){alert(e.message)}};
+$('#del').onclick=async()=>{if(!cur.id||!confirm(`Delete “${cur.name}”?\n\nIt will be hidden from the website and the atlas. You can restore it later from “Deleted branches”.`))return;try{await api('/api/churches/'+cur.id,{method:'DELETE'});$('#ed').classList.remove('on');loadChurches()}catch(e){alert(e.message)}};
+
+/* deleted branches */
+let BIN=[];
+async function loadBin(){try{BIN=await api('/api/churches/deleted')}catch(e){BIN=[]}const b=$('#bin');b.style.display=BIN.length?'':'none';b.textContent=`Deleted branches (${BIN.length})`;
+  $('#binl').innerHTML=BIN.map(c=>`<tr><td class="hide"><div class="thumb" style="${c.photo?`background-image:url('${photoUrl(c.photo)}')`:''}">${c.photo?'':'no photo'}</div></td><td><b>${esc(c.name)}</b><div class="muted">No. ${c.no} · ${esc(c.zone||'')}${c.subzone?' · '+esc(c.subzone):''}</div></td>
+   <td class="hide muted" style="font-size:12px">${new Date(c.deleted_at).toLocaleString('en-GB')}<br>${esc(c.deleted_by||'')}</td><td><button class="btn green" onclick="restoreCh('${c.id}')">Restore</button></td></tr>`).join('')||'<tr><td colspan="4" class="muted">Nothing deleted.</td></tr>'}
+window.restoreCh=async id=>{try{await api('/api/churches/'+id+'/restore',{method:'POST',body:'{}'});const c=BIN.find(x=>x.id===id);msg($('#binm'),`Restored “${c?c.name:id}”. It is back on the website.`,true);await loadChurches();if(!BIN.length)setTimeout(()=>$('#binp').classList.remove('on'),900)}catch(e){msg($('#binm'),e.message)}};
+$('#bin').onclick=()=>{$('#binm').className='msg';$('#binp').classList.add('on')};$('#binx').onclick=()=>$('#binp').classList.remove('on');
 
 /* events */
 const TYPE={kkr:'Spiritual & evangelistic meeting',student:'Student spiritual meeting',seminar:'Seminar',youth:'Youth',meeting:'Meeting',special:'Special service'};

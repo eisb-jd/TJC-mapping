@@ -70,7 +70,7 @@ async function api(request, env, email, url) {
   if (p === '/api/me') return J({ email, publicUrl: env.PUBLIC_URL || '' });
 
   if (p === '/api/churches' && m === 'GET') {
-    const { results } = await env.DB.prepare('SELECT * FROM churches ORDER BY no').all();
+    const { results } = await env.DB.prepare('SELECT * FROM churches WHERE deleted_at IS NULL ORDER BY no').all();
     return J(results);
   }
   if (p === '/api/churches' && m === 'POST') {
@@ -90,7 +90,7 @@ async function api(request, env, email, url) {
     const c = clean(await request.json());
     if (!c.name) return J({ error: 'Name is required.' }, 400);
     const r = await env.DB.prepare(`UPDATE churches SET name=?2,type=?3,state=?4,zone=?5,subzone=?6,address=?7,lat=?8,lon=?9,kodlokasi=?10,services=?11,info=?12,contact=?13,social=?14,photo=?15,
-      status=?16,updated_at=?17,updated_by=?18 WHERE id=?1`)
+      status=?16,updated_at=?17,updated_by=?18 WHERE id=?1 AND deleted_at IS NULL`)
       .bind(mm[1], c.name, c.type, c.state, c.zone, c.subzone, c.address, c.lat, c.lon, c.kodlokasi, c.services, c.info, c.contact, c.social, c.photo,
         c.lat ? 'Located' : 'Awaiting coordinates', new Date().toISOString(), email).run();
     if (!r.meta.changes) return J({ error: 'Not found' }, 404);
@@ -98,10 +98,22 @@ async function api(request, env, email, url) {
     return J({ ok: true });
   }
   if (mm && m === 'DELETE') {
-    const row = await env.DB.prepare('SELECT name FROM churches WHERE id=?1').bind(mm[1]).first();
+    const row = await env.DB.prepare('SELECT name FROM churches WHERE id=?1 AND deleted_at IS NULL').bind(mm[1]).first();
     if (!row) return J({ error: 'Not found' }, 404);
-    await env.DB.prepare('DELETE FROM churches WHERE id=?1').bind(mm[1]).run();
-    await audit(env, email, 'delete', mm[1], row.name);
+    await env.DB.prepare('UPDATE churches SET deleted_at=?2, deleted_by=?3 WHERE id=?1').bind(mm[1], new Date().toISOString(), email).run();
+    await audit(env, email, 'delete', mm[1], row.name + ' (can be restored)');
+    return J({ ok: true });
+  }
+  if (p === '/api/churches/deleted' && m === 'GET') {
+    const { results } = await env.DB.prepare('SELECT id,no,name,zone,subzone,photo,deleted_at,deleted_by FROM churches WHERE deleted_at IS NOT NULL ORDER BY deleted_at DESC').all();
+    return J(results);
+  }
+  mm = /^\/api\/churches\/(TJC-\d+)\/restore$/.exec(p);
+  if (mm && m === 'POST') {
+    const row = await env.DB.prepare('SELECT name FROM churches WHERE id=?1 AND deleted_at IS NOT NULL').bind(mm[1]).first();
+    if (!row) return J({ error: 'Not found' }, 404);
+    await env.DB.prepare('UPDATE churches SET deleted_at=NULL, deleted_by=NULL, updated_at=?2, updated_by=?3 WHERE id=?1').bind(mm[1], new Date().toISOString(), email).run();
+    await audit(env, email, 'restore', mm[1], row.name);
     return J({ ok: true });
   }
 
@@ -136,7 +148,7 @@ async function api(request, env, email, url) {
     return J({ kod: d.kod || k, ...c });
   }
   if (p === '/api/kod/fill' && m === 'POST') {
-    const { results } = await env.DB.prepare('SELECT id,lat,lon FROM churches WHERE lat IS NOT NULL AND (kodlokasi IS NULL OR kodlokasi=\'\') LIMIT 20').all();
+    const { results } = await env.DB.prepare('SELECT id,lat,lon FROM churches WHERE deleted_at IS NULL AND lat IS NOT NULL AND (kodlokasi IS NULL OR kodlokasi=\'\') LIMIT 20').all();
     let done = 0; const errors = [];
     for (const r of results) {
       try {

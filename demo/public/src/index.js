@@ -30,7 +30,7 @@ function parseJSON(s, d) { try { return s ? JSON.parse(s) : d; } catch { return 
 
 async function geojson(env) {
   await ensureSeed(env);
-  const { results } = await env.DB.prepare('SELECT * FROM churches ORDER BY no').all();
+  const { results } = await env.DB.prepare('SELECT * FROM churches WHERE deleted_at IS NULL ORDER BY no').all();
   const features = results.map((c) => {
     const p = {
       id: c.id, no: c.no, name: c.name, type: c.type, state: c.state, zone: c.zone, subzone: c.subzone,
