@@ -55,7 +55,7 @@ textarea{min-height:80px;resize:vertical}
 .gap .bar2{height:4px;background:#E7ECF3;border-radius:3px;margin-top:5px}.gap .bar2 i{display:block;height:4px;border-radius:3px;background:var(--green)}
 .gap.all b{color:var(--green)}.gap .hint{font-size:11px;color:var(--grey)}
 .showing{font-size:13px;color:var(--grey);margin:-4px 0 8px}.showing a{color:var(--teal);cursor:pointer;font-weight:600}
-.tw{overflow-x:auto;border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.tw{border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.05)}table.ck{overflow:visible}table.ck thead th{position:sticky;top:var(--stick,100px);z-index:5;box-shadow:0 1px 0 var(--line)}@media(max-width:1000px){header,nav{position:static!important}.tw{overflow:auto;max-height:calc(100vh - 40px)}table.ck thead th{top:0}}@media(max-width:600px){header .brand img{height:22px}header .ttl{font-size:15px;padding-left:10px}header .demo{display:none}header a.back{padding:6px 10px;font-size:12px}#topbar>span:first-child{display:none}}
 table.ck td.c,table.ck th.c{text-align:center;padding:9px 4px;font-size:11px;width:62px}
 table.ck td.c span{display:inline-block;width:24px;height:24px;line-height:24px;border-radius:50%;font-weight:700;font-size:13px}
 .legend .y,table.ck .y{color:var(--green);background:#E8F5E9}.legend .n,table.ck .n{color:var(--red);background:#FDECEA;cursor:pointer}
@@ -242,6 +242,7 @@ $('#evsave').onclick=async()=>{const b={title:$('#e-title').value,s:$('#e-s').va
 
 async function loadAudit(){const a=await api('/api/audit');$('#aud').innerHTML=a.map(x=>`<tr><td>${new Date(x.at).toLocaleString('en-GB')}</td><td>${esc(x.who)}</td><td>${esc(x.action)}</td><td>${esc(x.target)} ${esc(x.detail||'')}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">No activity yet.</td></tr>'}
 
+const setStick=()=>{const h=document.querySelector('header').offsetHeight+document.querySelector('nav').offsetHeight;document.documentElement.style.setProperty('--stick',h+'px');document.querySelector('nav').style.top=document.querySelector('header').offsetHeight+'px'};addEventListener('resize',setStick);setStick();
 (async()=>{try{const me=await api('/api/me');PUB=me.publicUrl;$('#me').textContent=me.email;if(PUB){$('#live').href=PUB+'/proposal/#/home';$('#home').href=PUB+'/proposal/#/home'}else $('#live').style.display='none';await loadChurches();loadEvents();
   const q=new URLSearchParams(location.search);const ed=q.get('edit'),tab=q.get('tab');
   if(ed&&CH.find(c=>c.id===ed))edit(ed);else if(tab){const b=document.querySelector(`nav button[data-t="${tab}"]`);if(b)b.click()}
