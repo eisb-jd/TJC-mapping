@@ -6,12 +6,15 @@
 <title>TJC Sabah · Admin</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-:root{--navy:#1E3669;--teal:#0784A8;--bg:#F4F6FA;--line:#DDE3EC;--grey:#6B7280;--red:#C62828;--green:#2E7D32;--amber:#B26A00}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:#1f2937;font-size:14px}
-header{background:var(--navy);color:#fff;display:flex;align-items:center;gap:16px;padding:12px 20px;position:sticky;top:0;z-index:1000}
+:root{--navy:#24386B;--teal:#0B7398;--bg:#F4F6FA;--line:#DDE3EC;--grey:#6B7280;--red:#C62828;--green:#2E7D32;--amber:#B26A00}
+*{box-sizing:border-box}body{margin:0;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:var(--bg);color:#1f2937;font-size:14px}
+#topbar{background:#1F2633;color:#C9D1DC;font-size:12.5px;display:flex;gap:16px;align-items:center;padding:7px 20px}#topbar .sp{flex:1}#topbar a{color:#fff;text-decoration:none;font-weight:600}
+header{background:#375489;color:#fff;display:flex;align-items:center;gap:14px;padding:12px 20px;position:sticky;top:0;z-index:1000}
+header .brand img{height:30px;display:block}header .ttl{font-family:'Poppins',system-ui,sans-serif;font-weight:600;font-size:17px;border-left:1px solid rgba(255,255,255,.4);padding-left:14px}
+header a.back{background:#fff;color:#24386B!important;font-weight:700;padding:7px 14px;border-radius:3px;font-size:13px}
 header b{font-size:16px}header .demo{background:#F5B700;color:#222;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px}
 header .sp{flex:1}header a{color:#cfe9f5;text-decoration:none;font-size:13px}header .me{font-size:12px;color:#cfd8e6}
-nav{display:flex;gap:4px;padding:0 20px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:48px;z-index:999}
+nav{display:flex;gap:4px;padding:0 20px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:54px;z-index:999;overflow-x:auto}
 nav button{background:none;border:0;border-bottom:3px solid transparent;padding:12px 14px;font-size:14px;cursor:pointer;color:#374151}
 nav button.on{border-color:var(--teal);color:var(--navy);font-weight:600}.badge{background:var(--red);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;margin-left:4px}
 main{max-width:1180px;margin:0 auto;padding:20px}
@@ -48,7 +51,8 @@ textarea{min-height:80px;resize:vertical}
 </style>
 </head>
 <body>
-<header><b>TJC Sabah · Admin</b><span class="demo">DEMO</span><span class="sp"></span><a id="live" href="#" target="_blank" rel="noopener">View live site ↗</a><span class="me" id="me"></span><a href="/cdn-cgi/access/logout">Sign out</a></header>
+<div id="topbar"><span>Church admin area · only signed-in admins can see this page</span><span class="sp"></span><span class="me" id="me"></span><a href="/cdn-cgi/access/logout">Sign out</a></div>
+<header><a class="brand" id="home" href="#"><img src="logo-white.svg" alt="Gereja Yesus Benar"></a><span class="ttl">Admin</span><span class="demo">LIVE DEMO</span><span class="sp"></span><a class="back" id="live" href="#">&lsaquo; Back to website</a></header>
 <nav><button data-t="churches" class="on">Church locations</button><button data-t="requests">Event requests <span class="badge" id="nreq" style="display:none"></span></button><button data-t="events">Calendar events</button><button data-t="activity">Activity</button></nav>
 <main>
 <section id="t-churches">
@@ -167,7 +171,7 @@ $('#save').onclick=async()=>{const ll=$('#f-ll').value.split(',').map(Number);
   if(!body.name.trim()){msg($('#edm'),'Please enter the branch name.');return}
   const bad=body.social.find(s=>!/^(https?:\/\/|tel:|mailto:)/i.test(s.url));if(bad){msg($('#edm'),'Links must start with https://');return}
   $('#save').disabled=true;try{const r=cur.id?await api('/api/churches/'+cur.id,{method:'PUT',body:JSON.stringify(body)}):await api('/api/churches',{method:'POST',body:JSON.stringify(body)});
-    const id=cur.id||r.id;await loadChurches();openEditor(CH.find(c=>c.id===id));msg($('#edm'),'Saved and published.',true);
+    const id=cur.id||r.id;await loadChurches();openEditor(CH.find(c=>c.id===id));msg($('#edm'),'Saved and published.',true);if(PUB)$('#edm').insertAdjacentHTML('beforeend',` <a href="${PUB}/#${encodeURIComponent(id)}" target="_blank" rel="noopener" style="font-weight:700;color:inherit">View it on the website ↗</a>`);
     if(PUB){$('#edm').insertAdjacentHTML('beforeend',` <a href="${PUB.replace(/\/$/,'')}/#${id}" target="_blank" rel="noopener">View the page ↗</a>`)}}
   catch(e){msg($('#edm'),e.message)}$('#save').disabled=false};
 $('#del').onclick=async()=>{if(!cur.id||!confirm(`Delete “${cur.name}” from the website? This removes its page and map pin.`))return;try{await api('/api/churches/'+cur.id,{method:'DELETE'});$('#ed').classList.remove('on');loadChurches()}catch(e){alert(e.message)}};
@@ -195,7 +199,10 @@ $('#evsave').onclick=async()=>{const b={title:$('#e-title').value,s:$('#e-s').va
 
 async function loadAudit(){const a=await api('/api/audit');$('#aud').innerHTML=a.map(x=>`<tr><td>${new Date(x.at).toLocaleString('en-GB')}</td><td>${esc(x.who)}</td><td>${esc(x.action)}</td><td>${esc(x.target)} ${esc(x.detail||'')}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">No activity yet.</td></tr>'}
 
-(async()=>{try{const me=await api('/api/me');PUB=me.publicUrl;$('#me').textContent=me.email;if(PUB)$('#live').href=PUB;else $('#live').style.display='none';await loadChurches();loadEvents()}catch(e){document.querySelector('main').innerHTML='<div class="empty">'+esc(e.message)+'</div>'}})();
+(async()=>{try{const me=await api('/api/me');PUB=me.publicUrl;$('#me').textContent=me.email;if(PUB){$('#live').href=PUB+'/proposal/#/home';$('#home').href=PUB+'/proposal/#/home'}else $('#live').style.display='none';await loadChurches();loadEvents();
+  const q=new URLSearchParams(location.search);const ed=q.get('edit'),tab=q.get('tab');
+  if(ed&&CH.find(c=>c.id===ed))edit(ed);else if(tab){const b=document.querySelector(`nav button[data-t="${tab}"]`);if(b)b.click()}
+  if(ed||tab)history.replaceState(null,'',location.pathname)}catch(e){document.querySelector('main').innerHTML='<div class="empty">'+esc(e.message)+'</div>'}})();
 </script>
 </body>
 </html>

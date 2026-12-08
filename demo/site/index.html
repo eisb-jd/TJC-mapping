@@ -166,13 +166,14 @@ table.pend{width:100%;border-collapse:collapse;font-size:14px}table.pend td{padd
 .ab h2{color:var(--navy);font-size:17px;margin:18px 0 4px}.ab p{margin:0;line-height:1.55}
 body.embed #top,body.embed #nav{display:none}body.embed main{top:0;bottom:0}body.embed .mhead p{display:none}
 .lsw,#dlpdf{display:none!important}
+.admin-l{color:#fff;text-decoration:none;font-weight:700;font-size:13px;border:1px solid rgba(255,255,255,.5);border-radius:3px;padding:5px 10px;margin-right:10px;white-space:nowrap}.admin-l:hover{background:rgba(255,255,255,.12)}.btn.edit{display:block;text-align:center;margin-top:8px;background:#fff;color:var(--navy);border:1px dashed var(--navy)}
 .info{white-space:pre-line}.soc{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.soc a{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:7px 12px;border-radius:999px}.soc a svg{width:16px;height:16px;fill:#fff}.tel{font-weight:700;color:var(--navy,#1E3669);text-decoration:none}
 </style>
 </head>
 <body>
 <header id="top">
   <div class="t" style="display:flex;align-items:center;gap:12px"><a id="homelink" href="proposal/#/home" title="Home"><img src="proposal/assets/logo-white.svg?v=3" alt="Gereja Yesus Benar" style="height:30px;display:block"></a><span id="t-sub" class="tsub">Church Location Atlas &nbsp;|&nbsp; Sabah &middot; Labuan &middot; Sarawak</span></div>
-  <span class="sp"></span><span class="sec" id="sec"></span><div class="lsw" role="group" aria-label="Language"><a data-l="en">EN</a><a data-l="ms">BM</a><a data-l="zh">中文</a></div><a class="dl" id="dlpdf" href="downloads/TJC_Church_Location_Atlas_EN.pdf" download><svg class="pdfi" width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M3 1h11l6 6v16a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z" fill="#fff" stroke="#C9CED6"/><path d="M14 1v4a2 2 0 0 0 2 2h4" fill="#E9ECF1"/><rect x="0" y="13" width="17" height="8" rx="1.5" fill="#E2231A"/><text x="8.5" y="19.2" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="6.2" fill="#fff">PDF</text></svg><span id="dlt">Download directory</span></a><span class="badge" id="ver">DRAFT</span>
+  <span class="sp"></span><span class="sec" id="sec"></span><div class="lsw" role="group" aria-label="Language"><a data-l="en">EN</a><a data-l="ms">BM</a><a data-l="zh">中文</a></div><a class="dl" id="dlpdf" href="downloads/TJC_Church_Location_Atlas_EN.pdf" download><svg class="pdfi" width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M3 1h11l6 6v16a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z" fill="#fff" stroke="#C9CED6"/><path d="M14 1v4a2 2 0 0 0 2 2h4" fill="#E9ECF1"/><rect x="0" y="13" width="17" height="8" rx="1.5" fill="#E2231A"/><text x="8.5" y="19.2" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="6.2" fill="#fff">PDF</text></svg><span id="dlt">Download directory</span></a><a class="admin-l" href="https://tjc-demo-admin.jeremy-defiry.workers.dev/" title="Church admins only"><svg width="12" height="12" viewBox="0 0 24 24" style="vertical-align:-1px;margin-right:5px" fill="currentColor"><path d="M17 9h-1V7a4 4 0 10-8 0v2H7a2 2 0 00-2 2v9a2 2 0 002 2h10a2 2 0 002-2v-9a2 2 0 00-2-2zm-7-2a2 2 0 114 0v2h-4V7z"/></svg>Admin</a><span class="badge" id="ver">DRAFT</span>
 </header>
 <main id="main">
 
@@ -424,6 +425,7 @@ function locPage(p){const i=F.indexOf(p),prev=F[(i-1+F.length)%F.length],next=F[
     ${p.mapped?`<div class="mini-cap">${tr(A.mini)}</div><div id="mini" onclick="go('map/${p.id}')"></div>`:''}
     <div class="lnav"><a class="btn navy" href="#directory">&lsaquo; ${tr(A.dir)}</a>${p.mapped?`<a class="btn sky" href="#map/${p.id}">${tr(A.mapB)}</a>`:'<span></span>'}
     <a class="btn lt" href="#${prev.id}">&lsaquo; ${tr(A.prev)}</a><a class="btn lt" href="#${next.id}">${tr(A.next)} &rsaquo;</a></div>
+    <a class="btn edit" href="https://tjc-demo-admin.jeremy-defiry.workers.dev/?edit=${encodeURIComponent(p.id)}" title="Church admins only"><svg width="12" height="12" viewBox="0 0 24 24" style="vertical-align:-1px;margin-right:5px" fill="currentColor"><path d="M17 9h-1V7a4 4 0 10-8 0v2H7a2 2 0 00-2 2v9a2 2 0 002 2h10a2 2 0 002-2v-9a2 2 0 00-2-2zm-7-2a2 2 0 114 0v2h-4V7z"/></svg>Edit this church (admins)</a>
   </div></div>
   ${near.length?`<h3 style="margin-top:22px">${tr(A.near)} &nbsp;<span style="font-weight:400;text-transform:none;color:var(--grey)">${tr(A.straight)}</span></h3><div class="near">${near.map(([o,k])=>`<a href="#${o.id}">${mk(o)}<div>${esc(o.name)}<span>${k.toFixed(1)} km</span></div></a>`).join('')}</div>`:''}
   <div class="note">${tr(A.note)}</div>`;
