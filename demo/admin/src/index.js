@@ -21,20 +21,30 @@ async function audit(env, email, action, target, detail) {
     .bind(new Date().toISOString(), email, action, target, detail ? String(detail).slice(0, 500) : null).run();
 }
 
+function detectSocial(u){u=String(u||'').trim();if(!u)return null;if(/^[+\d][\d\s-]{6,}$/.test(u))return{platform:'whatsapp',url:'https://wa.me/'+u.replace(/[^\d]/g,'').replace(/^0/,'60')};
+  if(!/^(https?:|tel:|mailto:)/i.test(u))u='https://'+u.replace(/^\/+/,'');let h='';try{h=new URL(u).hostname.toLowerCase().replace(/^(www|m|mobile|web)\./,'')}catch(e){return null}
+  const R=[['facebook',/(^|\.)(facebook\.com|fb\.com|fb\.me|fb\.watch)$/],['instagram',/(^|\.)(instagram\.com|instagr\.am)$/],['tiktok',/(^|\.)tiktok\.com$/],['youtube',/(^|\.)(youtube\.com|youtu\.be)$/],['whatsapp',/(^|\.)(wa\.me|whatsapp\.com)$/],['x',/(^|\.)(x\.com|twitter\.com)$/]];
+  const m=R.find(r=>r[1].test(h));return{platform:m?m[0]:'website',url:u}}
+function cleanInfo(v) {
+  let a = v;
+  if (typeof v === 'string') { try { a = JSON.parse(v); } catch { a = v.trim() ? [{ title: '', text: v }] : []; } }
+  if (!Array.isArray(a)) return null;
+  a = a.slice(0, 15).map((x) => ({ title: String(x.title || '').trim().slice(0, 120), text: String(x.text || '').trim().slice(0, 5000) })).filter((x) => x.title || x.text);
+  return a.length ? JSON.stringify(a) : null;
+}
 function clean(b) {
   const s = (v, n) => (v == null ? null : String(v).trim().slice(0, n) || null);
   const num = (v) => (v === '' || v == null || isNaN(+v) ? null : +v);
   const out = {
     name: s(b.name, 120), type: TYPES.includes(b.type) ? b.type : 'Church',
     zone: ZONES.includes(b.zone) ? b.zone : 'West Coast', subzone: s(b.subzone, 80), address: s(b.address, 400),
-    lat: num(b.lat), lon: num(b.lon), kodlokasi: s(b.kodlokasi, 40), info: s(b.info, 2000), contact: s(b.contact, 60),
+    lat: num(b.lat), lon: num(b.lon), kodlokasi: s(b.kodlokasi, 40), info: cleanInfo(b.info), contact: s(b.contact, 60),
     photo: s(b.photo, 300),
     services: JSON.stringify((Array.isArray(b.services) ? b.services : []).slice(0, 20)
       .map((x) => ({ when: String(x.when || '').slice(0, 60), service: String(x.service || '').slice(0, 80) }))
       .filter((x) => x.when || x.service)),
-    social: JSON.stringify((Array.isArray(b.social) ? b.social : []).slice(0, 10)
-      .filter((x) => SOCIAL.includes(x.platform) && /^(https?:\/\/|tel:|mailto:)/i.test(String(x.url || '')))
-      .map((x) => ({ platform: x.platform, url: String(x.url).slice(0, 300) }))),
+    social: JSON.stringify((Array.isArray(b.social) ? b.social : []).slice(0, 12)
+      .map((x) => detectSocial(typeof x === 'string' ? x : x && x.url)).filter((x) => x && x.url.length <= 300)),
   };
   out.state = out.zone === 'Labuan' ? 'Labuan' : out.zone === 'Sarawak' ? 'Sarawak' : 'Sabah';
   if (out.lat != null && (out.lat < 0 || out.lat > 8 || out.lon < 109 || out.lon > 120)) { out.lat = null; out.lon = null; }

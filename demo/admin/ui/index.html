@@ -35,7 +35,7 @@ input[type=text],input[type=tel],input[type=url],input[type=date],input[type=num
 textarea{min-height:80px;resize:vertical}
 #emap{height:320px;border-radius:10px;border:1px solid var(--line)}
 .kl{display:flex;gap:8px}.kl input{font-family:Consolas,monospace;font-weight:700}
-.rows .r{display:flex;gap:8px;margin-bottom:6px}.rows .r input,.rows .r select{flex:1}.rows .r button{flex:0 0 auto}
+.rows .r{display:flex;gap:8px;margin-bottom:6px}.r.soc .det{flex:0 0 auto;align-self:center;color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;min-width:0}.inf{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;background:#FAFBFD}.inf .r{display:flex;gap:8px;margin-bottom:6px}.inf .r input{font-weight:600}.inf textarea{min-height:70px}.rows .r input,.rows .r select{flex:1}.rows .r button{flex:0 0 auto}
 .x{background:#fff;border:1px solid var(--line);border-radius:8px;width:34px;cursor:pointer;color:var(--red);font-size:16px}
 .ph{display:flex;gap:14px;align-items:center}.ph img{width:180px;height:120px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#eee}
 .foot{display:flex;gap:10px;justify-content:space-between;margin-top:20px;align-items:center}
@@ -76,7 +76,8 @@ table.ck .n:hover{background:var(--red);color:#fff}.legend span{display:inline-b
 <section id="t-churches">
   <div class="help"><ul>
     <li>This is a <b>demo</b> for trying out the church directory editor. Feel free to add, edit and remove branches &mdash; nothing here changes the church&rsquo;s official website.</li>
-    <li>Any change you save here is shown in the <a class="atl" href="#" target="_blank" rel="noopener"><b>Church Location Atlas</b> &#8599;</a> immediately.</li></ul></div>
+    <li>Any change you save here is shown in the <a class="atl" href="#" target="_blank" rel="noopener"><b>Church Location Atlas</b> &#8599;</a> immediately.</li>
+    <li>The final <b>PDF atlas</b> will be produced from the details entered here. The web atlas shows an example of how it will look.</li></ul></div>
   <div class="fbox" id="fbox"><div class="eyebrow">What's missing</div>
   <div class="gaps" id="gaps"></div>
   <div class="bar"><input id="q" placeholder="Search name, subzone, KodLokasi or ID"><select id="fz"><option value="">All zones</option></select>
@@ -109,8 +110,8 @@ table.ck .n:hover{background:var(--red);color:#fff}.legend span{display:inline-b
         <input type="text" id="f-ll" class="muted" style="font-family:inherit;font-weight:400" readonly placeholder="No location yet"><button class="btn ghost" id="clearloc" type="button">Clear</button></div>
       <div id="emap"></div><div class="muted" id="klnote" style="margin-top:6px">The KodLokasi code fills in automatically when you place the pin.</div></div>
     <div class="full"><label>Service times</label><div class="rows" id="svc"></div><button class="btn ghost" type="button" id="addsvc">+ Add service time</button></div>
-    <div class="full"><label>Additional information</label><textarea id="f-info" maxlength="2000" placeholder="e.g. Parking, language of service, directions from the main road"></textarea></div>
-    <div class="full"><label>Social media and links (shown as buttons)</label><div class="rows" id="soc"></div><button class="btn ghost" type="button" id="addsoc">+ Add link</button></div>
+    <div class="full"><label>Additional information</label><div class="muted" style="margin:-2px 0 8px;font-size:12px">Add as many sections as you need, each with its own title, e.g. <i>Church history</i>, <i>Parking</i>, <i>How to get here</i>.</div><div id="info"></div><button class="btn ghost" type="button" id="addinfo">+ Add section</button></div>
+    <div class="full"><label>Website and social media</label><div class="muted" style="margin:-2px 0 8px;font-size:12px">Paste the page address. The right button (Facebook, Instagram, TikTok, YouTube, WhatsApp, X or Website) is picked automatically.</div><div class="rows" id="soc"></div><button class="btn ghost" type="button" id="addsoc">+ Add link</button></div>
     <div class="full"><label>Photo</label><div class="ph"><img id="phimg" alt=""><div><input type="file" id="phfile" accept="image/jpeg,image/png"><div class="muted" style="margin-top:6px">JPG or PNG. Large photos are resized automatically.</div>
       <button class="btn ghost" type="button" id="phdel" style="margin-top:8px">Remove photo</button></div></div></div>
   </div>
@@ -149,7 +150,7 @@ async function loadChurches(){CH=await api('/api/churches');draw();const n=CH.fi
   $('#e-site').innerHTML='<option value="">Choose a branch</option>'+CH.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<option value="${c.id}">${esc(c.name)} (${esc(c.zone)})</option>`).join('')}
 const CHK=[['photo','Photo',c=>!!c.photo],['pin','Map pin',c=>c.lat!=null&&c.lat!==''],['kod','KodLokasi',c=>!!c.kodlokasi],['address','Address',c=>!!(c.address||'').trim()],
   ['svc','Service times',c=>{try{return JSON.parse(c.services||'[]').some(x=>(x.when||'').trim())}catch(e){return false}}],['contact','Contact number',c=>!!(c.contact||'').trim()],
-  ['social','Social links',c=>{try{return JSON.parse(c.social||'[]').length>0}catch(e){return false}}],['info','Additional info',c=>!!(c.info||'').trim()]];
+  ['social','Social links',c=>{try{return JSON.parse(c.social||'[]').length>0}catch(e){return false}}],['info','Additional info',c=>infoArr(c.info).some(x=>(x.text||'').trim())]];
 let gap='';
 const score=c=>CHK.filter(k=>k[2](c)).length;
 function drawGaps(){const base=CH.filter(c=>!$('#fz').value||c.zone===$('#fz').value),n=base.length;
@@ -174,7 +175,18 @@ $('#q').oninput=draw;$('#fz').onchange=draw;$('#srt').onchange=draw;
 $('#fill').onclick=async()=>{const b=$('#fill');b.disabled=true;b.textContent='Filling…';try{const r=await api('/api/kod/fill',{method:'POST',body:'{}'});alert(`Filled ${r.filled} code(s).`+(r.errors.length?'\n\nProblems:\n'+r.errors.join('\n'):''))}catch(e){alert(e.message)}b.disabled=false;loadChurches()};
 
 function svcRow(s={}){const d=document.createElement('div');d.className='r';d.innerHTML=`<input type="text" placeholder="When, e.g. Sat 9.00am - 11.00am" value="${esc(s.when)}"><input type="text" placeholder="Service, e.g. Sabbath Service" value="${esc(s.service)}"><button class="x" type="button" title="Remove">×</button>`;d.querySelector('button').onclick=()=>d.remove();$('#svc').appendChild(d)}
-function socRow(s={}){const d=document.createElement('div');d.className='r';d.innerHTML=`<select>${Object.entries(SOCIAL).map(([k,v])=>`<option value="${k}" ${s.platform===k?'selected':''}>${v}</option>`).join('')}</select><input type="url" placeholder="https://…" value="${esc(s.url)}"><button class="x" type="button" title="Remove">×</button>`;d.querySelector('button').onclick=()=>d.remove();$('#soc').appendChild(d)}
+function detectSocial(u){u=String(u||'').trim();if(!u)return null;if(/^[+\d][\d\s-]{6,}$/.test(u))return{platform:'whatsapp',url:'https://wa.me/'+u.replace(/[^\d]/g,'').replace(/^0/,'60')};
+  if(!/^(https?:|tel:|mailto:)/i.test(u))u='https://'+u.replace(/^\/+/,'');let h='';try{h=new URL(u).hostname.toLowerCase().replace(/^(www|m|mobile|web)\./,'')}catch(e){return null}
+  const R=[['facebook',/(^|\.)(facebook\.com|fb\.com|fb\.me|fb\.watch)$/],['instagram',/(^|\.)(instagram\.com|instagr\.am)$/],['tiktok',/(^|\.)tiktok\.com$/],['youtube',/(^|\.)(youtube\.com|youtu\.be)$/],['whatsapp',/(^|\.)(wa\.me|whatsapp\.com)$/],['x',/(^|\.)(x\.com|twitter\.com)$/]];
+  const m=R.find(r=>r[1].test(h));return{platform:m?m[0]:'website',url:u}}
+const SOCC={facebook:'#1877F2',instagram:'#E1306C',tiktok:'#111',youtube:'#FF0000',whatsapp:'#25D366',x:'#111',website:'#0B7398'};
+function socRow(s={}){const d=document.createElement('div');d.className='r soc';d.innerHTML=`<input type="text" placeholder="Paste a link, e.g. facebook.com/tjcputatan" value="${esc(s.url)}"><span class="det"></span><button class="x" type="button" title="Remove">×</button>`;
+  const inp=d.querySelector('input'),det=d.querySelector('.det');const upd=()=>{const r=detectSocial(inp.value);det.textContent=r?SOCIAL[r.platform].replace(' (Twitter)',''):'';det.style.background=r?SOCC[r.platform]:'transparent';det.title=r?'Shown on the church page as a '+SOCIAL[r.platform]+' button':''};
+  inp.oninput=upd;upd();d.querySelector('button').onclick=()=>d.remove();$('#soc').appendChild(d)}
+function infoArr(v){if(!v)return[];if(Array.isArray(v))return v;try{const a=JSON.parse(v);if(Array.isArray(a))return a}catch(e){}return[{title:'',text:String(v)}]}
+function infoRow(x={}){const d=document.createElement('div');d.className='inf';d.innerHTML=`<div class="r"><input type="text" maxlength="120" placeholder="Section title, e.g. Church history" value="${esc(x.title)}"><button class="x" type="button" title="Remove section">×</button></div><textarea maxlength="5000" placeholder="Write the details here">${esc(x.text)}</textarea>`;
+  d.querySelector('button').onclick=()=>d.remove();$('#info').appendChild(d)}
+$('#addinfo').onclick=()=>{infoRow();$('#info .inf:last-child input').focus()};
 $('#addsvc').onclick=()=>svcRow();$('#addsoc').onclick=()=>socRow();
 
 function setLoc(lat,lon,fromKod){if(lat==null){if(pin){pin.remove();pin=null}$('#f-ll').value='';return}
@@ -190,7 +202,7 @@ $('#clearloc').onclick=()=>{setLoc(null);$('#f-kod').value=''};
 
 function openEditor(c){cur=c;$('#edm').className='msg';$('#edt').textContent=c.id?'Edit branch':'Add a new branch';$('#eds').textContent=c.id?`${c.id} · No. ${c.no}${c.updated_by&&c.updated_by!=='seed'?' · last edited by '+c.updated_by:''}`:'A new page and map pin are created when you save.';
   $('#f-name').value=c.name||'';$('#f-type').value=c.type||'Church';$('#f-zone').value=c.zone||'West Coast';$('#f-subzone').value=c.subzone||'';$('#f-contact').value=c.contact||'';$('#f-address').value=c.address||'';
-  $('#f-info').value=c.info||'';$('#f-kod').value=c.kodlokasi||'';$('#klnote').textContent='The KodLokasi code fills in automatically when you place the pin.';
+  $('#info').innerHTML='';infoArr(c.info).forEach(infoRow);if(!$('#info').children.length)infoRow();$('#f-kod').value=c.kodlokasi||'';$('#klnote').textContent='The KodLokasi code fills in automatically when you place the pin.';
   $('#svc').innerHTML='';(JSON.parse(c.services||'[]')).forEach(svcRow);if(!$('#svc').children.length)svcRow();
   $('#soc').innerHTML='';(JSON.parse(c.social||'[]')).forEach(socRow);
   cur.photo=c.photo||null;$('#phimg').src=photoUrl(cur.photo);$('#phfile').value='';$('#del').style.display=c.id?'':'none';
@@ -199,10 +211,10 @@ function openEditor(c){cur=c;$('#edm').className='msg';$('#edt').textContent=c.i
       L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19}).addTo(emap);emap.on('click',e=>setLoc(e.latlng.lat,e.latlng.lng))}
     emap.invalidateSize();if(pin){pin.remove();pin=null}
     if(c.lat){setLoc(c.lat,c.lon,true);emap.setView([c.lat,c.lon],16)}else{$('#f-ll').value='';emap.setView([5.6,116.6],7)}},50)}
-const FOCUS={photo:'#phfile',pin:'#emap',kod:'#f-kod',address:'#f-address',svc:'#svc',contact:'#f-contact',social:'#soc',info:'#f-info'};
+const FOCUS={photo:'#phfile',pin:'#emap',kod:'#f-kod',address:'#f-address',svc:'#svc',contact:'#f-contact',social:'#soc',info:'#info'};
 window.edit=(id,field)=>{openEditor(CH.find(c=>c.id===id));if(field&&FOCUS[field])setTimeout(()=>{let el=$(FOCUS[field]);if(field==='social'&&!$('#soc').children.length){socRow();el=$('#soc .r input')}
   const box=el.closest('.full,.grid>div')||el;box.scrollIntoView({behavior:'smooth',block:'center'});box.classList.remove('flash');void box.offsetWidth;box.classList.add('flash');
-  if(field==='svc')el=$('#svc input');if(el&&el.focus&&field!=='pin'&&field!=='photo')el.focus({preventScroll:true})},250)};
+  if(field==='svc')el=$('#svc input');if(field==='info')el=$('#info textarea');if(el&&el.focus&&field!=='pin'&&field!=='photo')el.focus({preventScroll:true})},250)};
 $('#add').onclick=()=>openEditor({});$('#cancel').onclick=()=>$('#ed').classList.remove('on');
 
 $('#phfile').onchange=()=>{const f=$('#phfile').files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=async()=>{const sc=Math.min(1,1600/Math.max(im.width,im.height));const cv=document.createElement('canvas');cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
@@ -210,12 +222,12 @@ $('#phfile').onchange=()=>{const f=$('#phfile').files[0];if(!f)return;const rd=n
 $('#phdel').onclick=()=>{cur.photo=null;$('#phimg').src=''};
 
 $('#save').onclick=async()=>{const ll=$('#f-ll').value.split(',').map(Number);
-  const body={name:$('#f-name').value,type:$('#f-type').value,zone:$('#f-zone').value,subzone:$('#f-subzone').value,contact:$('#f-contact').value,address:$('#f-address').value,info:$('#f-info').value,
+  const body={name:$('#f-name').value,type:$('#f-type').value,zone:$('#f-zone').value,subzone:$('#f-subzone').value,contact:$('#f-contact').value,address:$('#f-address').value,info:[...$('#info').children].map(d=>({title:d.querySelector('input').value.trim(),text:d.querySelector('textarea').value.trim()})).filter(x=>x.title||x.text),
     kodlokasi:$('#f-ll').value?$('#f-kod').value:'',lat:$('#f-ll').value?ll[0]:null,lon:$('#f-ll').value?ll[1]:null,photo:cur.photo,
     services:[...$('#svc').children].map(d=>{const i=d.querySelectorAll('input');return{when:i[0].value,service:i[1].value}}),
-    social:[...$('#soc').children].map(d=>({platform:d.querySelector('select').value,url:d.querySelector('input').value.trim()})).filter(s=>s.url)};
+    social:[...$('#soc').children].map(d=>detectSocial(d.querySelector('input').value)).filter(Boolean)};
   if(!body.name.trim()){msg($('#edm'),'Please enter the branch name.');return}
-  const bad=body.social.find(s=>!/^(https?:\/\/|tel:|mailto:)/i.test(s.url));if(bad){msg($('#edm'),'Links must start with https://');return}
+  const bad=[...$('#soc').children].map(d=>d.querySelector('input').value.trim()).find(v=>v&&!detectSocial(v));if(bad){msg($('#edm'),'This link does not look like a web address: '+bad);return}
   $('#save').disabled=true;try{const r=cur.id?await api('/api/churches/'+cur.id,{method:'PUT',body:JSON.stringify(body)}):await api('/api/churches',{method:'POST',body:JSON.stringify(body)});
     const id=cur.id||r.id;await loadChurches();openEditor(CH.find(c=>c.id===id));msg($('#edm'),'Saved and published.',true);if(PUB)$('#edm').insertAdjacentHTML('beforeend',` <a href="${PUB}/#${encodeURIComponent(id)}" target="_blank" rel="noopener" style="font-weight:700;color:inherit">View it on the website ↗</a>`);
     if(PUB){$('#edm').insertAdjacentHTML('beforeend',` <a href="${PUB.replace(/\/$/,'')}/#${id}" target="_blank" rel="noopener">View the page ↗</a>`)}}

@@ -36,7 +36,7 @@ async function geojson(env) {
       id: c.id, no: c.no, name: c.name, type: c.type, state: c.state, zone: c.zone, subzone: c.subzone,
       address: c.address, kodlokasi: c.kodlokasi,
       kodlokasi_url: c.kodlokasi ? 'https://map.kodlokasi.my/' + c.kodlokasi : null,
-      services: parseJSON(c.services, []), info: c.info, contact: c.contact, social: parseJSON(c.social, []),
+      services: parseJSON(c.services, []), info: infoArr(c.info), contact: c.contact, social: parseJSON(c.social, []),
       photo: c.photo, coord_source: c.coord_source, status: c.lat ? 'Located' : 'Awaiting coordinates',
       notes: c.notes, lat: c.lat, lon: c.lon,
     };
@@ -81,6 +81,8 @@ async function media(path, env) {
   if (!value) return new Response('Not found', { status: 404 });
   return new Response(value, { headers: { 'content-type': (metadata && metadata.type) || 'image/jpeg', 'cache-control': 'public, max-age=86400' } });
 }
+
+function infoArr(v) { if (!v) return []; try { const a = JSON.parse(v); if (Array.isArray(a)) return a; } catch {} return [{ title: '', text: String(v) }]; }
 
 export default {
   async fetch(request, env) {
