@@ -1,0 +1,12 @@
+{
+  // TJC demo — public website (the church's live preview site)
+  "name": "tjc-demo",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "../site", "binding": "ASSETS", "not_found_handling": "none" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "tjc-demo", "database_id": "32422e27-6be7-45b0-b793-63f6abf2c11f" }
+  ],
+  "kv_namespaces": [ { "binding": "MEDIA", "id": "b3cf8c6cc53d43ceaf8c8478aaf9b48c" } ],
+  "workers_dev": true
+}

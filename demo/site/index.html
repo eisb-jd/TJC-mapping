@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>True Jesus Church - Church Location Atlas | Sabah, Labuan &amp; Sarawak</title>
+<meta name="description" content="Find a True Jesus Church (Gereja Yesus Benar) church or prayer house in Sabah, Labuan and Sarawak, with KodLokasi codes for directions.">
+<meta name="theme-color" content="#313131">
+<link rel="icon" href="proposal/assets/mark.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/leaflet-1.9.4.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{--navy:#305088;--sky:#00AFF2;--char:#313131;--red:#C62828;--ink:#404040;--grey:#767676;--light:#F4F7FA;--line:#E5E5E5;
+--wc:#305088;--int:#3A9E5C;--ec:#00A3E0;--lb:#8A6BBE;--sw:#D9822B;--top:58px;--bot:52px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:'Roboto Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif;color:var(--ink);background:#fff;font-size:15px}
+a{color:var(--sky)}
+button{font:inherit}
+/* top bar - as on every atlas page */
+#top{position:fixed;top:0;left:0;right:0;height:var(--top);background:var(--char);color:#fff;border-bottom:3px solid var(--sky);display:flex;align-items:center;padding:0 16px;gap:12px;z-index:1000}
+#top .t{cursor:pointer;line-height:1.15}
+#top .t b{display:block;font-size:17px;letter-spacing:.4px}
+#top .t span{font-size:11.5px;color:#BDBDBD}.lsw{display:flex;background:rgba(255,255,255,.1);border-radius:999px;padding:3px}.lsw a{color:#ddd;text-decoration:none;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;cursor:pointer}.lsw a.on{background:#fff;color:var(--char)}.lsw a:hover:not(.on){color:#fff}
+#top .dl{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--char);text-decoration:none;font-weight:700;font-size:12.5px;border-radius:999px;padding:3px 14px 3px 8px;white-space:nowrap}#top .dl:hover{background:#EAF7FE}
+@media(max-width:760px){#top .dl span{display:none}#top .dl{padding:3px 6px}#top .tsub{display:none}#top .sec{display:none}}
+#top .tsub{border-left:1px solid #555;padding-left:12px}
+#top .sp{flex:1}
+#top .sec{color:var(--sky);font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45vw}
+.badge{background:var(--red);color:#fff;font-size:10.5px;font-weight:700;border-radius:10px;padding:3px 9px;letter-spacing:.4px;white-space:nowrap}
+/* bottom nav - as on every atlas page */
+#nav{position:fixed;left:0;right:0;bottom:0;height:var(--bot);background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;gap:6px;align-items:center;z-index:1000;padding:0 8px env(safe-area-inset-bottom)}
+#nav a{flex:0 1 120px;text-align:center;text-decoration:none;color:var(--navy);font-weight:700;font-size:13.5px;background:var(--light);border-radius:3px;padding:9px 4px}
+#nav a.on{background:var(--navy);color:#fff}
+main{position:absolute;top:var(--top);bottom:var(--bot);left:0;right:0;overflow:auto;-webkit-overflow-scrolling:touch}
+.page{display:none;max-width:1000px;margin:0 auto;padding:22px 20px 40px}
+.page.on{display:block}
+h1.pt{color:var(--navy);font-size:28px;margin:4px 0 6px}
+.lead{color:var(--ink);font-size:15px;line-height:1.5;margin:0 0 18px}
+.btn{display:inline-block;border:0;border-radius:3px;padding:9px 16px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;text-align:center}
+.btn.navy{background:var(--navy);color:#fff}.btn.sky{background:var(--sky);color:#fff}.btn.white{background:#fff;color:var(--navy)}
+.btn.lt{background:var(--light);color:var(--navy)}
+.btn.red{background:#FDECEC;color:var(--red)}
+/* cover */
+#p-home{max-width:none;padding:0;min-height:100%;background:var(--navy);color:#fff;position:relative;overflow:hidden}
+#p-home .in{max-width:1000px;margin:0 auto;padding:30px 24px 30px;position:relative;z-index:2;min-height:calc(100vh - var(--top) - var(--bot));display:flex;flex-direction:column}
+#p-home .k{color:var(--sky);font-weight:700;font-size:20px;letter-spacing:.5px;margin-top:22px}
+#p-home h1{font-size:clamp(34px,6.5vw,60px);margin:2px 0 4px;line-height:1.02;letter-spacing:.5px}
+#p-home .reg{font-size:19px;color:#CFE3F5;letter-spacing:.5px}
+#p-home .zh{font-size:15px;color:#CFE3F5;margin-top:6px}
+#p-home .grow{flex:1;min-height:160px}
+#p-home .stats{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:16px}
+#p-home .stats div b{display:block;font-size:46px;color:var(--sky);line-height:1}
+#p-home .stats div span{font-size:13px;color:#CFE3F5}
+#p-home .bts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:640px}
+#p-home .bts .btn{padding:13px 6px;font-size:16px}
+#p-home .prep{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:22px;font-size:12px;color:#CFE3F5;line-height:1.5;flex-wrap:wrap}
+#p-home .prep img{height:44px;background:#fff;border-radius:3px;padding:3px}
+#cov{position:absolute;right:-2%;top:10%;width:min(86vw,920px);opacity:1;z-index:1;pointer-events:none}
+/* how to use */
+.steps{display:flex;flex-direction:column;gap:6px;margin-bottom:22px}
+.step{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.step .nu{flex:none;width:34px;height:34px;border-radius:50%;background:var(--sky);color:#fff;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center}
+.step .tx{flex:1}.step .tx b{color:var(--navy);font-size:16.5px}.step .tx div{font-size:14px;margin-top:2px}
+.step .btn{flex:none;min-width:96px}
+h2.sh{color:var(--navy);font-size:18px;margin:18px 0 8px}
+.sym{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 18px;font-size:14px}
+.sym div{display:flex;align-items:center;gap:8px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none}
+.trii{display:inline-block;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:12px solid var(--grey);flex:none}
+.appbox{background:var(--light);border-radius:6px;padding:18px;margin-top:24px}
+.appbox h2{margin-top:0}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.app{background:#fff;border-radius:8px;border:1px solid var(--line);padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;text-decoration:none;transition:box-shadow .15s,border-color .15s}
+.app:hover{border-color:var(--sky);box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.app .q svg{width:132px;height:132px;display:block}
+.bdg{height:48px;display:flex;align-items:center;justify-content:center;margin-top:14px;overflow:visible}
+.bdg img.ios{height:48px;width:auto}
+.bdg img.gp{height:68px;width:auto;margin:-10px -8px}
+.web{display:inline-flex;align-items:center;gap:9px;height:48px;padding:0 16px 0 13px;background:#000;border:1px solid #A6A6A6;border-radius:8px;color:#fff;text-align:left;line-height:1.05}
+.web small{display:block;font-size:10.5px;letter-spacing:.2px}
+.web span{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:19px;font-weight:600;letter-spacing:-.2px}
+.app .cp{font-size:12.5px;color:var(--grey);margin-top:8px}
+/* directory */
+.dtop{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.dtop input{flex:1;min-width:200px;padding:10px 12px;border:1px solid var(--line);border-radius:3px;font:inherit;font-size:15px}
+.dtop input:focus{outline:none;border-color:var(--sky)}
+.band{color:#fff;font-weight:700;padding:7px 10px;display:flex;justify-content:space-between;margin-top:16px;letter-spacing:.4px;font-size:14px}
+.band span{font-weight:400;font-size:12.5px}
+table.dir{width:100%;border-collapse:collapse;font-size:14px}
+table.dir th{font-size:11.5px;color:var(--grey);text-align:left;font-weight:400;padding:6px 6px 3px;border-bottom:1px solid var(--line)}
+table.dir td{padding:6px;border-bottom:1px solid #F0F0F0;vertical-align:middle}
+table.dir tr{cursor:pointer}table.dir tbody tr:hover{background:#EAF7FE}
+table.dir td.no{color:#767676;font-variant-numeric:tabular-nums;width:40px}
+table.dir td.nm{font-weight:700;color:var(--navy)}
+table.dir td.kc a{color:var(--sky);font-weight:700;text-decoration:none}
+table.dir td.kc .aw{color:var(--red);font-size:12.5px}
+table.dir td.mb{text-align:right;width:56px}
+.mbtn{background:var(--sky);color:#fff;border:0;border-radius:3px;font-size:12px;font-weight:700;padding:4px 10px;cursor:pointer}
+.mk{display:inline-flex;width:24px;height:24px;border-radius:50%;color:#fff;font-size:10.5px;font-weight:700;align-items:center;justify-content:center;vertical-align:middle}
+.mk.ph{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%);padding-top:7px;width:26px}
+@media(max-width:640px){table.dir .hs{display:none}}
+/* maps */
+#p-map{max-width:none;padding:0;height:100%}
+#p-map.on{display:flex;flex-direction:column}
+.mhead{padding:12px 16px 8px;max-width:1000px;width:100%;margin:0 auto}
+.mhead h1{margin:0 0 2px;font-size:24px;color:var(--navy)}
+.mhead p{margin:0 0 8px;font-size:13.5px}
+.views{display:flex;gap:6px;flex-wrap:wrap}
+.views button{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:3px;padding:6px 11px;font-size:13px;font-weight:700;cursor:pointer}
+.views button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.views button .dot{width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+#map{flex:1;min-height:300px;background:#DCEBF6}
+.pin,.tri{width:24px;height:24px;color:#fff;font:bold 11px 'Roboto Condensed',Arial,sans-serif;display:flex;align-items:center;justify-content:center}
+.pin{border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.45)}
+.tri{clip-path:polygon(50% 0,100% 100%,0 100%);width:26px;padding-top:8px;font-size:10px}
+.pin.sel{transform:scale(1.4);box-shadow:0 0 0 4px rgba(0,175,242,.55)}
+.tri.sel{transform:scale(1.4)}
+.pinw{cursor:pointer;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}.pinw svg{display:block}.pinw.sel{z-index:1000!important}
+.legend b{display:block;font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:#767676;margin:4px 0 2px}.legend b:first-child{margin-top:0}.lgi{display:flex;align-items:center;gap:6px}.lgi svg{width:13px;height:13px}.lgi{min-height:16px}
+.leaflet-tooltip.lbl{background:transparent;border:0;box-shadow:none;padding:0 0 0 2px}.leaflet-tooltip.lbl:before{display:none}
+.lbl{font:bold 12px 'Roboto Condensed',Arial,sans-serif;color:var(--char)!important;white-space:nowrap;text-shadow:none!important;pointer-events:none;background:#fff!important;border-radius:999px!important;padding:2px 9px!important;box-shadow:0 1px 4px rgba(0,0,0,.35)!important}
+#map.onsat .lbl{color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
+
+.dlab{color:#555;font:bold 11px 'Roboto Condensed',Arial,sans-serif;letter-spacing:.6px;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff;transform:translate(-50%,-50%)}
+#map.onsat .dlab{color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
+#map.lowzoom .dlab{display:none}
+.legend{background:#fff;padding:8px 10px;border-radius:3px;box-shadow:0 1px 4px rgba(0,0,0,.2);font-size:12.5px;line-height:1.6}
+.legend .dot{width:10px;height:10px;vertical-align:-1px;margin-right:4px}
+.leaflet-container{font-family:'Roboto Condensed',Arial,sans-serif}
+.leaflet-popup-content{margin:10px 12px;font-size:14px}
+.pop b{color:var(--navy);font-size:15px}.pop .c{color:var(--sky);font-weight:700}.pop .btn{margin-top:8px;padding:6px 12px;font-size:13px;color:#fff}
+/* location page */
+.lhead .ty{display:inline-block;color:#fff;font-size:11px;font-weight:700;border-radius:10px;padding:3px 10px;letter-spacing:.5px}
+.lhead .sub{color:var(--grey);font-size:13px}
+.lhead h1{color:var(--navy);font-size:32px;margin:4px 0 0}
+.lgrid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin-top:14px}
+.photo{border-radius:6px;background:#E9EDF2 center/cover no-repeat;aspect-ratio:16/10;position:relative;display:flex;align-items:center;justify-content:center;color:var(--grey);font-size:14px}
+.photo .cap{position:absolute;left:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:3px 8px;border-radius:0 4px 0 6px}
+.klc{background:var(--char);color:#fff;border-radius:4px;border-top:4px solid var(--sky);padding:12px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.klc .c{font-size:11.5px;color:#BDBDBD;letter-spacing:.4px;font-weight:700;align-self:stretch;text-align:left}
+.klc .v{font-size:26px;font-weight:700;margin:6px 0 2px;letter-spacing:.4px}
+.klc .ll{font-size:12px;color:#BDBDBD;margin-bottom:10px}
+.klc .qr{background:#fff;border-radius:8px;padding:10px;display:inline-block}
+.klc .qr svg{width:150px;height:150px;display:block}
+.klc .row{display:flex;gap:8px;margin-top:12px;align-self:stretch}
+.klc .row .btn{flex:1}
+.klc .cp{background:transparent;border:1px solid #777;color:#fff;border-radius:3px;padding:8px 12px;cursor:pointer;flex:none}
+.klc.none{background:#FDECEC;color:var(--red);border-top-color:var(--red);text-align:left;align-items:stretch;font-size:14px;line-height:1.5}
+.lgrid2{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin-top:16px}
+h3{font-size:12.5px;letter-spacing:.5px;color:var(--navy);font-weight:700;margin:14px 0 6px;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:3px}
+h3:first-child{margin-top:0}
+.svc{border-collapse:collapse;font-size:14.5px}.svc td{padding:3px 16px 3px 0;vertical-align:top}.svc td:first-child{font-weight:700;width:42px}.svc td:last-child{color:var(--grey)}
+.nst{color:var(--grey);font-style:italic}
+#mini{height:230px;border:1px solid var(--line);border-radius:4px;cursor:pointer;background:#DCEBF6}
+.mini-cap{font-size:11.5px;color:var(--grey);font-weight:700;letter-spacing:.4px;margin-bottom:4px}
+.lnav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.near{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.near a{display:flex;gap:8px;align-items:center;background:var(--light);border-radius:4px;padding:8px;text-decoration:none;color:var(--navy);font-weight:700;font-size:14px}
+.near a span{display:block;font-weight:400;color:var(--grey);font-size:12px}
+.note{background:var(--light);border-radius:4px;padding:10px 12px;font-size:13px;color:var(--grey);margin-top:16px;line-height:1.45}
+@media(max-width:760px){.lgrid,.lgrid2{grid-template-columns:1fr}#top .t span{display:none}#top .t b{font-size:15.5px;white-space:nowrap}#top .sec{display:none}.apps{grid-template-columns:1fr}
+ #p-home .bts{grid-template-columns:1fr}#p-home .stats{gap:16px;flex-wrap:nowrap}#p-home .stats div b{font-size:36px}#p-home .stats div span{font-size:11.5px}#nav{gap:4px}#nav a{font-size:12.5px;white-space:nowrap;padding:9px 2px}#cov{top:auto;bottom:34%;right:-25%;width:115vw;opacity:.9}.step{flex-wrap:wrap}.step .btn{margin-left:48px}}
+/* pending + about */
+table.pend{width:100%;border-collapse:collapse;font-size:14px}table.pend td{padding:7px 6px;border-bottom:1px solid #F0F0F0}table.pend tr{cursor:pointer}table.pend tbody tr:hover{background:#EAF7FE}
+.ab h2{color:var(--navy);font-size:17px;margin:18px 0 4px}.ab p{margin:0;line-height:1.55}
+body.embed #top,body.embed #nav{display:none}body.embed main{top:0;bottom:0}body.embed .mhead p{display:none}
+.lsw,#dlpdf{display:none!important}
+.info{white-space:pre-line}.soc{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.soc a{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:7px 12px;border-radius:999px}.soc a svg{width:16px;height:16px;fill:#fff}.tel{font-weight:700;color:var(--navy,#1E3669);text-decoration:none}
+</style>
+</head>
+<body>
+<header id="top">
+  <div class="t" style="display:flex;align-items:center;gap:12px"><a id="homelink" href="proposal/#/home" title="Home"><img src="proposal/assets/logo-white.svg?v=3" alt="Gereja Yesus Benar" style="height:30px;display:block"></a><span id="t-sub" class="tsub">Church Location Atlas &nbsp;|&nbsp; Sabah &middot; Labuan &middot; Sarawak</span></div>
+  <span class="sp"></span><span class="sec" id="sec"></span><div class="lsw" role="group" aria-label="Language"><a data-l="en">EN</a><a data-l="ms">BM</a><a data-l="zh">中文</a></div><a class="dl" id="dlpdf" href="downloads/TJC_Church_Location_Atlas_EN.pdf" download><svg class="pdfi" width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M3 1h11l6 6v16a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z" fill="#fff" stroke="#C9CED6"/><path d="M14 1v4a2 2 0 0 0 2 2h4" fill="#E9ECF1"/><rect x="0" y="13" width="17" height="8" rx="1.5" fill="#E2231A"/><text x="8.5" y="19.2" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="6.2" fill="#fff">PDF</text></svg><span id="dlt">Download directory</span></a><span class="badge" id="ver">DRAFT</span>
+</header>
+<main id="main">
+
+<!-- COVER -->
+<section class="page" id="p-home"><svg id="cov" viewBox="0 0 100 100"></svg><div class="in">
+  <div><span class="badge" id="ver2">DRAFT</span></div>
+  <img src="proposal/assets/logo-white.svg?v=3" alt="Gereja Yesus Benar" style="height:54px;display:block;margin-top:18px;max-width:100%"><div class="k" data-i="cov_k">TRUE JESUS CHURCH</div>
+  <h1 data-i="cov_h">CHURCH LOCATION ATLAS</h1>
+  <div class="reg" data-i="cov_reg">Sabah &nbsp;&middot;&nbsp; Labuan &nbsp;&middot;&nbsp; Sarawak</div>
+  <div class="zh" id="cov-name"></div>
+  <div class="grow"></div>
+  <div class="stats"><div><b id="s-all">-</b><span data-i="st_all">locations listed</span></div><div><b id="s-map">-</b><span data-i="st_map">mapped with KodLokasi</span></div><div><b id="s-pend">-</b><span data-i="st_pend">awaiting coordinates</span></div></div>
+  <div class="bts"><a class="btn sky" href="#directory" data-i="b_dir">Directory &nbsp;&rsaquo;</a><a class="btn white" href="#map" data-i="b_map">Maps &nbsp;&rsaquo;</a><a class="btn white" href="#how" data-i="b_how">How to use &nbsp;&rsaquo;</a></div>
+  <div class="prep"><div><span id="cov-date"></span><br><span data-i="cov_src"></span></div>
+  <div style="text-align:right" data-i="cov_prep"></div></div>
+</div></section>
+
+<!-- HOW TO USE -->
+<section class="page" id="p-how">
+  <h1 class="pt" data-i="how_h">Find a church near you</h1>
+  <p class="lead" data-i="how_lead"></p>
+  <div class="steps">
+    <div class="step"><div class="nu">1</div><div class="tx"><b data-i="s1t">Directory</b><div data-i="s1d">All locations grouped by state and zone. Tap a name to open its page.</div></div><a class="btn navy" href="#directory" data-i="open">Open &rsaquo;</a></div>
+    <div class="step"><div class="nu">2</div><div class="tx"><b data-i="s2t">Maps</b><div data-i="s2d">An overview of Sabah, zone maps, two detail maps, Labuan and Sarawak. Tap a numbered pin to open that location.</div></div><a class="btn navy" href="#map" data-i="open">Open &rsaquo;</a></div>
+    <div class="step"><div class="nu">3</div><div class="tx"><b data-i="s3t">Location page</b><div data-i="s3d">Photo, address, service times, GPS coordinates and a small location map.</div></div><a class="btn navy" href="#TJC-001" data-i="open">Open &rsaquo;</a></div>
+    <div class="step"><div class="nu">4</div><div class="tx"><b data-i="s4t">Get directions</b><div data-i="s4d">Tap the KodLokasi code or scan its QR code. It opens the KodLokasi app (if installed) or the web app, which hands over to Google Maps or Waze.</div></div><a class="btn navy" href="#TJC-001" data-i="open">Open &rsaquo;</a></div>
+  </div>
+  <div class="appbox"><h2 class="sh" data-i="app_h">Get the KodLokasi app</h2>
+  <div style="font-size:14px;line-height:1.5" data-i="app_d">KodLokasi gives every 10 m x 10 m location in Malaysia a short code. The app shows your own code, searches or scans codes, navigates with Google Maps or Waze, and has a compass. Codes also work in the web app, with no install needed.</div>
+  <div class="apps">
+    <a class="app" href="https://apps.apple.com/my/app/kodlokasi/id6753739461" target="_blank" rel="noopener"><span class="q" id="qa"></span>
+      <span class="bdg"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" class="ios"></span><span class="cp" data-i="app_ios">iPhone &amp; iPad</span></a>
+    <a class="app" href="https://play.google.com/store/apps/details?id=my.kodlokasi" target="_blank" rel="noopener"><span class="q" id="qg"></span>
+      <span class="bdg"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" class="gp"></span><span class="cp" data-i="app_and">Android phones</span></a>
+    <a class="app" href="https://map.kodlokasi.my/" target="_blank" rel="noopener"><span class="q" id="qw"></span>
+      <span class="bdg"><span class="web"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5S9.4 5.3 12 2.5z"/></svg><span><small data-i="web_s">Open in your</small><span data-i="web_b">Web browser</span></span></span></span><span class="cp" data-i="app_web"></span></a>
+  </div></div>
+</section>
+
+<!-- DIRECTORY -->
+<section class="page" id="p-directory">
+  <h1 class="pt" data-i="dir_h">Directory of locations</h1>
+  <p class="lead" style="margin-bottom:10px" data-i="dir_p"></p>
+  <div class="dtop"><input id="q" type="search" placeholder="Search name, subzone, address or KodLokasi" autocomplete="off"><a class="btn red" href="#pending" data-i="dir_pend">Awaiting coordinates list &rsaquo;</a></div>
+  <div id="dir"></div>
+</section>
+
+<!-- MAPS -->
+<section class="page" id="p-map">
+  <div class="mhead"><h1 id="m-title">Sabah - overview</h1><p id="m-tap" data-i="m_tap"></p><div class="views" id="views"></div></div>
+  <div id="map"></div>
+</section>
+
+<!-- LOCATION -->
+<section class="page" id="p-loc"></section>
+
+<!-- PENDING -->
+<section class="page" id="p-pending">
+  <h1 class="pt" data-i="pend_h">Locations awaiting coordinates</h1>
+  <p class="lead" data-i="pend_p">These locations are listed in the church's records but have no confirmed GPS coordinates yet. They have a page in this atlas, but no map pin or KodLokasi code. Please send a GPS pin or KodLokasi code, and the address, for each.</p>
+  <table class="pend"><tbody id="pend"></tbody></table>
+</section>
+
+<!-- ABOUT -->
+<section class="page ab" id="p-about">
+  <h1 class="pt" data-i="ab_h"></h1>
+  <h2 data-i="ab_st"></h2><p id="ab-status"></p>
+  <h2 data-i="ab_ct"></h2><p id="ab-contents"></p>
+  <h2 data-i="ab_ld"></h2><p data-i="ab_ldp"></p>
+  <h2 data-i="ab_kl"></h2><p data-i="ab_klp"></p>
+  <h2 data-i="ab_ph"></h2><p data-i="ab_php"></p>
+  <h2 data-i="ab_bm"></h2><p data-i="ab_bmp"></p>
+  <h2 data-i="ab_dt"></h2><p data-i="ab_dtp"></p>
+  <h2 data-i="ab_dc"></h2><p data-i="ab_dcp"></p>
+  <h2 data-i="ab_pb"></h2><p data-i="ab_pbp"></p>
+</section>
+</main>
+<nav id="nav"><a href="#home" data-p="home">Home</a><a href="#how" data-p="how">How to use</a><a href="#directory" data-p="directory">Directory</a><a href="#map" data-p="map">Maps</a><a href="#about" data-p="about">About</a></nav>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="proposal/content.js"></script>
+<script src="atlas_i18n.js"></script>
+<script>
+const LANG='en';const LG='en';
+const tr=o=>o?(o[LG]||o.en||''):'';
+const A={
+ map:{en:'Maps',ms:'Peta',zh:'地图'},tapPin:{en:'Tap a numbered pin, then its name, to open the location page.',ms:'Klik pin bernombor, kemudian namanya, untuk membuka halaman lokasi.',zh:'点击编号图钉，再点击名称以打开地点页面。'},
+ overview:{en:'Sabah - overview',ms:'Sabah - gambaran keseluruhan',zh:'沙巴 - 总览'},ovBtn:{en:'Sabah overview',ms:'Gambaran Sabah',zh:'沙巴总览'},
+ kk:{en:'Kota Kinabalu, Penampang & Tuaran (detail)',ms:'Kota Kinabalu, Penampang & Tuaran (terperinci)',zh:'亚庇、兵南邦与斗亚兰（详图）'},kkBtn:{en:'KK detail',ms:'KK terperinci',zh:'亚庇详图'},
+ ken:{en:'Keningau & Tenom (detail)',ms:'Keningau & Tenom (terperinci)',zh:'根地咬与丹南（详图）'},kenBtn:{en:'Keningau detail',ms:'Keningau terperinci',zh:'根地咬详图'},
+ ph:{en:'prayer house',ms:'khemah doa',zh:'祈祷所'},openPage:{en:'Open page',ms:'Buka halaman',zh:'打开页面'},
+ sub:{en:'Gereja Yesus Benar · True Jesus Church',ms:'Gereja Yesus Benar',zh:'真耶稣教会'},photo:{en:'Photo: True Jesus Church',ms:'Foto: Gereja Yesus Benar',zh:'照片：真耶稣教会'},noPhoto:{en:'Photo to be supplied',ms:'Foto akan dibekalkan',zh:'照片待提供'},
+ klc:{en:'KODLOKASI · TAP OR SCAN FOR DIRECTIONS',ms:'KODLOKASI · KLIK ATAU IMBAS UNTUK ARAH',zh:'KODLOKASI · 点击或扫描导航'},openKL:{en:'Open in KodLokasi',ms:'Buka dalam KodLokasi',zh:'在 KodLokasi 中打开'},copy:{en:'Copy',ms:'Salin',zh:'复制'},copied:{en:'Copied',ms:'Disalin',zh:'已复制'},
+ await:{en:'Location awaiting confirmation.',ms:'Lokasi menunggu pengesahan.',zh:'位置待确认。'},awaitD:{en:'The church has not yet supplied GPS coordinates for this location, so it has no map pin or KodLokasi code yet.',ms:'Gereja belum membekalkan koordinat GPS untuk lokasi ini, jadi ia belum mempunyai pin peta atau KodLokasi.',zh:'教会尚未提供此地点的 GPS 坐标，因此暂无地图定位与 KodLokasi。'},
+ addr:{en:'Address',ms:'Alamat',zh:'地址'},svc:{en:'Service times',ms:'Waktu kebaktian',zh:'聚会时间'},ns:{en:'Not yet supplied',ms:'Belum dibekalkan',zh:'尚未提供'},
+ mini:{en:'LOCATION MAP (tap to open)',ms:'PETA LOKASI (klik untuk buka)',zh:'位置图（点击打开）'},dir:{en:'Directory',ms:'Direktori',zh:'名录'},mapB:{en:'Map',ms:'Peta',zh:'地图'},prev:{en:'Previous',ms:'Sebelum',zh:'上一个'},next:{en:'Next',ms:'Seterusnya',zh:'下一个'},
+ near:{en:'Nearby locations',ms:'Lokasi berdekatan',zh:'附近地点'},straight:{en:'(straight-line distance)',ms:'(jarak garis lurus)',zh:'（直线距离）'},
+ note:{en:'Please confirm service times with the local church. Report corrections to help improve this atlas.',ms:'Sila sahkan waktu kebaktian dengan gereja tempatan. Laporkan pembetulan untuk membantu menambah baik atlas ini.',zh:'请向当地教会确认聚会时间，欢迎提供更正以改进本图集。'},
+ tsub:{en:'Church Location Atlas | Sabah · Labuan · Sarawak',ms:'Atlas Lokasi Gereja | Sabah · Labuan · Sarawak',zh:'教会位置图集 | 沙巴 · 纳闽 · 砂拉越'},
+ layers:{sat:{en:'Satellite (with roads & names)',ms:'Satelit (dengan jalan & nama)',zh:'卫星图（含道路与地名）'},satO:{en:'Satellite only',ms:'Satelit sahaja',zh:'仅卫星图'},st:{en:'Street map',ms:'Peta jalan',zh:'街道图'},pl:{en:'Plain map (like the PDF)',ms:'Peta ringkas (seperti PDF)',zh:'简图（同 PDF）'},db:{en:'District boundaries',ms:'Sempadan daerah',zh:'县界'},dn:{en:'District names',ms:'Nama daerah',zh:'县名'}}
+};
+document.documentElement.lang={en:'en',ms:'ms',zh:'zh-Hans'}[LG];
+if(/embed=1/.test(location.search))document.body.classList.add('embed');
+if(LG!=='en'){document.addEventListener('DOMContentLoaded',()=>{});}
+const ZC={'West Coast':'#305088','Interior':'#3A9E5C','East Coast':'#00A3E0','Labuan':'#8A6BBE','Sarawak':'#D9822B'};
+const ZORDER=['West Coast','Interior','East Coast','Labuan','Sarawak'];
+const BAND={'West Coast':'SABAH  ·  '+tr(C.zones['West Coast']).toUpperCase(),'Interior':'SABAH  ·  '+tr(C.zones['Interior']).toUpperCase(),'East Coast':'SABAH  ·  '+tr(C.zones['East Coast']).toUpperCase(),'Labuan':tr(C.zones.Labuan).toUpperCase(),'Sarawak':tr(C.zones.Sarawak).toUpperCase()};
+const ZLABEL={'West Coast':'West Coast','Interior':'Interior','East Coast':'East Coast','Labuan':'Labuan','Sarawak':'Sarawak'};
+const esc=s=>(s||'').toString().replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let F=[],P={},META={},OUT=null,DIST=null,cur=null,map=null,mini=null,markers={},sel=null;
+function qrsvg(text,cell){if(!window.qrcode)return '';const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:cell||3,margin:0,scalable:true})}
+function mk(p,big){const ph=p.type==='Prayer House';return `<span class="mk${ph?' ph':''}" style="background:${ZC[p.zone]}${big?';width:30px;height:30px;font-size:12px':''}">${p.no}</span>`}
+function km(a,b){return Math.hypot((a.lat-b.lat)*110.6,(a.lon-b.lon)*110.6*Math.cos(a.lat*Math.PI/180))}
+
+/* ---------- data ---------- */
+Promise.all([
+  fetch('data/tjc_locations.geojson',{cache:'no-cache'}).then(r=>r.json()),
+  fetch('data/outline.json').then(r=>r.json()).catch(()=>null),
+  fetch('data/districts.json').then(r=>r.json()).catch(()=>null)
+]).then(([g,o,d])=>{
+  META=g.metadata||{};F=g.features.map(f=>f.properties);F.forEach(p=>{p.mapped=!!(p.lat&&p.lon);P[p.id]=p});OUT=o;DIST=d;
+  const v=(META.version||'Draft').toUpperCase();document.getElementById('ver').textContent=v;document.getElementById('ver2').textContent=v;
+  const n=F.length,m=F.filter(p=>p.mapped).length;
+  document.getElementById('s-all').textContent=n;document.getElementById('s-map').textContent=m;document.getElementById('s-pend').textContent=n-m;document.querySelectorAll('.n-all').forEach(e=>e.textContent=n);
+  const dt=META.date?new Date(META.date).toLocaleDateString({en:'en-GB',ms:'ms-MY',zh:'zh-CN'}[LG],{day:'numeric',month:'long',year:'numeric'}):'';
+  document.getElementById('cov-date').textContent=`${META.version||'Draft'} · ${STATUS_TXT.forReview[LG]} · ${dt}`;
+  document.getElementById('ab-status').innerHTML=STATUS_TXT.status[LG](esc(META.version||'Draft'),dt);
+  const by=s=>F.filter(p=>p.state===s).length;
+  document.getElementById('ab-contents').textContent=STATUS_TXT.contents[LG](n,by('Sabah'),by('Labuan'),by('Sarawak'),m);
+  cover();directory();pending();
+  document.getElementById('qa').innerHTML=qrsvg('https://apps.apple.com/my/app/kodlokasi/id6753739461');
+  document.getElementById('qg').innerHTML=qrsvg('https://play.google.com/store/apps/details?id=my.kodlokasi');
+  document.getElementById('qw').innerHTML=qrsvg('https://map.kodlokasi.my/');
+  route();
+});
+
+/* ---------- router ---------- */
+const NAVL={home:{en:'Home',ms:'Utama',zh:'首页'},how:{en:'How to use',ms:'Cara guna',zh:'使用说明'},directory:{en:'Directory',ms:'Direktori',zh:'名录'},map:{en:'Maps',ms:'Peta',zh:'地图'},pending:{en:'Awaiting coordinates',ms:'Menunggu koordinat',zh:'待定位'},about:{en:'About',ms:'Perihal',zh:'关于'}};
+const SEC={home:'',how:tr(NAVL.how),directory:tr(NAVL.directory),map:tr(NAVL.map),pending:tr(NAVL.pending),about:tr(NAVL.about)};
+document.querySelectorAll('#nav a').forEach(a=>a.textContent=tr(NAVL[a.dataset.p]));
+document.querySelectorAll('[data-i]').forEach(e=>{const v=I18[e.dataset.i];if(v)e.innerHTML=v[LG]||v.en});
+document.getElementById('t-sub').textContent=tr(A.tsub);document.getElementById('cov-name').textContent=tr({en:'Sabah General Assembly',ms:'Ibu Gereja Sabah',zh:'沙巴真耶稣教会 · 沙巴总会'});document.getElementById('homelink').href='proposal/?lang='+LG+'#/home';document.getElementById('dlt').textContent=tr(I18.dl);document.getElementById('dlpdf').href='downloads/TJC_Church_Location_Atlas_'+LG.toUpperCase()+'.pdf';document.getElementById('dlpdf').setAttribute('download',{en:'TJC_Church_Location_Atlas_EN.pdf',ms:'Atlas_Lokasi_Gereja_GYB_BM.pdf',zh:'TJC_Church_Location_Atlas_ZH.pdf'}[LG]);document.getElementById('dlpdf').title=tr({en:'Church Location Atlas (PDF)',ms:'Atlas Lokasi Gereja (PDF)',zh:'教会位置图集 (PDF)'});
+document.querySelectorAll('.lsw a').forEach(a=>{a.classList.toggle('on',a.dataset.l===LG);a.onclick=ev=>{ev.preventDefault();const v=new URL(location.href);v.searchParams.set('lang',a.dataset.l);location.href=v.pathname+v.search+location.hash}});
+document.getElementById('q').placeholder=tr({en:'Search name, subzone, address or KodLokasi',ms:'Cari nama, subzon, alamat atau KodLokasi',zh:'搜索名称、小区、地址或 KodLokasi'});
+function go(h){location.hash=h}
+window.addEventListener('hashchange',route);
+function route(){let h=decodeURIComponent(location.hash.slice(1))||'home';let arg=null;
+  if(h.startsWith('map/')){arg=h.slice(4);h='map'}
+  let pg=h;if(/^TJC-\d+$/.test(h)){pg='loc'}else if(!SEC.hasOwnProperty(h)){pg='home';h='home'}
+  document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+pg));
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===(pg==='loc'?'directory':pg==='pending'?'directory':pg)));
+  document.getElementById('main').scrollTop=0;
+  if(pg==='loc'){const p=P[h];if(!p){go('directory');return}locPage(p);document.getElementById('sec').textContent=[p.state,p.zone!==p.state?tr(C.zones[p.zone]):'',p.subzone?tr(C.ui.subzone)+' '+p.subzone:''].filter(Boolean).join(' · ')}
+  else document.getElementById('sec').textContent=SEC[pg]||'';
+  if(pg==='map'){initMap();setTimeout(()=>{map.invalidateSize();if(arg&&P[arg])focusPin(arg);else view(arg&&VIEWS[arg]?arg:(cur||'all'))},30)}
+}
+
+/* ---------- cover silhouette ---------- */
+function cover(){if(!OUT)return;const sab=OUT.features.filter(f=>/sabah|sarawak|labuan/i.test(f.properties.name));
+  const x0=109.45,x1=119.35,y0=0.8,y1=7.45,W=100,H=W*(y1-y0)/(x1-x0);
+  const X=lo=>((lo-x0)/(x1-x0)*W).toFixed(2),Y=la=>((y1-la)/(x1-x0)*W).toFixed(2);
+  let path='';sab.forEach(f=>f.geometry.coordinates.forEach(poly=>poly.forEach(r=>{path+='M'+r.map(c=>X(c[0])+','+Y(c[1])).join('L')+'Z'})));
+  const dots=F.filter(p=>p.mapped).map(p=>`<circle cx="${X(p.lon)}" cy="${Y(p.lat)}" r=".38" fill="#00AFF2"/>`).join('');
+  const s=document.getElementById('cov');s.setAttribute('viewBox',`0 0 ${W} ${H.toFixed(1)}`);
+  s.innerHTML=`<path d="${path}" fill="#7FA3D6" fill-opacity=".55" stroke="#9FBCE3" stroke-width=".1"/>${dots}`}
+
+function symbols(){document.getElementById('symbols').innerHTML=ZORDER.map(z=>`<div><span class="dot" style="background:${ZC[z]}"></span>Church - ${z}</div>`).join('')+
+  `<div><span class="trii"></span>Triangle = prayer house; the number is the location number</div>`}
+
+/* ---------- directory ---------- */
+function directory(){const q=document.getElementById('q').value.trim().toLowerCase();
+  const ok=p=>!q||[p.name,p.subzone,p.address,p.kodlokasi,p.zone,p.state,p.id,p.type].join(' ').toLowerCase().includes(q);
+  document.getElementById('dir').innerHTML=ZORDER.map(z=>{const L=F.filter(p=>p.zone===z&&ok(p));if(!L.length)return'';
+    return `<div class="band" style="background:${ZC[z]}">${BAND[z]}<span>${L.length} ${tr(C.ui.locations)}</span></div>
+    <table class="dir"><thead><tr><th>${tr({en:"No.",ms:"Bil.",zh:"编号"})}</th><th>${tr({en:"Name",ms:"Nama",zh:"名称"})}</th><th class="hs">${tr({en:"Type",ms:"Jenis",zh:"类型"})}</th><th class="hs">${tr({en:"Subzone",ms:"Subzon",zh:"小区"})}</th><th>KodLokasi</th><th></th></tr></thead><tbody>${
+    L.map(p=>`<tr onclick="go('${p.id}')"><td class="no">${p.no}</td><td class="nm">${esc(p.name)}</td><td class="hs">${TY(p)}</td><td class="hs">${esc(p.subzone||'-')}</td>
+    <td class="kc">${p.kodlokasi?`<a href="${p.kodlokasi_url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(p.kodlokasi)}</a>`:`<span class="aw">${tr(C.ui.awaiting)}</span>`}</td>
+    <td class="mb">${p.mapped?`<button class="mbtn" onclick="event.stopPropagation();go('map/${p.id}')">${tr(A.mapB)}</button>`:''}</td></tr>`).join('')}</tbody></table>`}).join('')||'<p class="nst">No location matches your search.</p>'}
+document.getElementById('q').addEventListener('input',directory);
+function pending(){document.getElementById('pend').innerHTML=F.filter(p=>!p.mapped).map(p=>`<tr onclick="go('${p.id}')"><td>${mk(p)}</td><td style="font-weight:700;color:var(--navy)">${esc(p.name)}</td><td>${p.type}</td><td>${p.state}${p.zone!==p.state?' · '+p.zone:''}</td><td>${esc(p.subzone?'SZ '+p.subzone:'-')}</td></tr>`).join('')}
+
+/* ---------- maps ---------- */
+const VIEWS={all:{t:tr({en:'All churches',ms:'Semua gereja',zh:'全部教会'})},
+  'west-coast':{t:(LG==='zh'?'沙巴 · ':'Sabah · ')+tr(C.zones['West Coast']),z:'West Coast'},'interior':{t:(LG==='zh'?'沙巴 · ':'Sabah · ')+tr(C.zones['Interior']),z:'Interior'},'east-coast':{t:(LG==='zh'?'沙巴 · ':'Sabah · ')+tr(C.zones['East Coast']),z:'East Coast'},
+  'labuan':{t:tr(C.zones.Labuan),z:'Labuan',pad:.06},'sarawak':{t:tr(C.zones.Sarawak),z:'Sarawak'}};
+VIEWS.sabah=VIEWS.all;
+const SYM={church:(c,on)=>`<svg width="${on?18:13}" height="${on?18:13}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="${c}" stroke="#fff" stroke-width="3"/></svg>`,
+ ph:(c,on)=>`<svg width="${on?19:14}" height="${on?17:13}" viewBox="0 0 24 22"><path d="M12 2 22.3 20.3H1.7Z" fill="${c}" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>`};
+function pinIcon(p,on){const ph=p.type==='Prayer House';const w=ph?(on?19:14):(on?18:13),h=ph?(on?17:13):(on?18:13);return L.divIcon({className:'pinw'+(on?' sel':''),iconSize:[w,h],iconAnchor:[w/2,h/2],html:(ph?SYM.ph:SYM.church)(ZC[p.zone],on)})}
+let REGZ=null;
+function initMap(){if(map)return;
+  map=L.map('map',{zoomControl:true}).setView([4.2,114.4],6);
+  const E='https://server.arcgisonline.com/ArcGIS/rest/services/',ATTR='Imagery &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community';
+  const sat=L.tileLayer(E+'World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18,attribution:ATTR});
+  const hyb=L.layerGroup([sat,L.tileLayer(E+'Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18,opacity:.8}),L.tileLayer(E+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18})]);
+  const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'});
+  const plain=L.layerGroup();
+  const dl=L.geoJSON(null,{interactive:false,style:()=>({color:map.hasLayer(hyb)?'#fff':'#6B7280',weight:1.3,opacity:.8,dashArray:'6 4'})}),dn=L.layerGroup();
+  map.createPane('dl');map.getPane('dl').style.zIndex=450;map.getPane('dl').style.pointerEvents='none';
+  if(DIST)DIST.features.forEach(f=>{if(f.properties.kind==='boundary')dl.addData(f);else{const[lo,la]=f.geometry.coordinates;dn.addLayer(L.marker([la,lo],{pane:'dl',interactive:false,keyboard:false,icon:L.divIcon({className:'dlab',html:f.properties.name.toUpperCase(),iconSize:null})}))}});
+  if(OUT)L.geoJSON(OUT,{interactive:false,style:f=>({color:'#5F7A99',weight:1,fillColor:/kalimantan|brunei/.test(f.properties.name)?'#E6E6E1':'#FFFDF5',fillOpacity:1})}).addTo(plain);
+  hyb.addTo(map);dl.addTo(map);dn.addTo(map);
+  L.control.layers({[tr(A.layers.sat)]:hyb,[tr(A.layers.satO)]:sat,[tr(A.layers.st)]:osm,[tr(A.layers.pl)]:plain},{[tr(A.layers.db)]:dl,[tr(A.layers.dn)]:dn},{position:'topright'}).addTo(map);
+  L.control.scale({imperial:false}).addTo(map);
+  const lg=L.control({position:'bottomright'});lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');
+    d.innerHTML=`<b>${tr({en:'Type',ms:'Jenis',zh:'类型'})}</b><div class="lgi">${SYM.church('#5B6575')}<span>${tr(C.ui.church)}</span></div><div class="lgi">${SYM.ph('#5B6575')}<span>${tr(C.ui.prayerHouse)}</span></div><b>${tr({en:'Region',ms:'Kawasan',zh:'区域'})}</b>`+ZORDER.map(z=>`<div class="lgi"><span class="dot" style="background:${ZC[z]}"></span><span>${tr(C.zones[z])}</span></div>`).join('');return d};lg.addTo(map);
+  const upd=()=>{const el=document.getElementById('map');el.classList.toggle('onsat',map.hasLayer(hyb)||map.hasLayer(sat));el.classList.toggle('lowzoom',map.getZoom()<9);dl.setStyle({color:map.hasLayer(hyb)||map.hasLayer(sat)?'#fff':'#6B7280'})};
+  map.on('baselayerchange zoomend',upd);upd();
+  F.filter(p=>p.mapped).forEach(p=>{const m=L.marker([p.lat,p.lon],{icon:pinIcon(p),title:p.name,riseOnHover:true,keyboard:true}).addTo(map);
+    m.on('click',()=>{location.hash='#'+p.id});markers[p.id]=m});
+  labels(null);
+  document.getElementById('views').innerHTML=Object.entries(VIEWS).filter(([k])=>k!=='sabah').map(([k,v])=>`<button data-v="${k}">${v.z?`<span class="dot" style="background:${ZC[v.z]}"></span>`:''}${v.z?tr(C.zones[v.z]):v.t}</button>`).join('');
+  document.querySelectorAll('#views button').forEach(b=>b.onclick=()=>{history.replaceState(null,'','#map/'+b.dataset.v);view(b.dataset.v)});
+}
+function labels(z,only){REGZ=z;Object.entries(markers).forEach(([id,m])=>{const p=P[id];const inR=only?id===only:(z?p.zone===z:false);
+  m.unbindTooltip();m.bindTooltip(esc(p.name),{permanent:inR,direction:'right',offset:[7,0],className:'lbl'+(inR?' on':''),opacity:1});
+  m.setOpacity(z&&!inR&&!only?.35:1)})}
+function view(k){if(!VIEWS[k])k='all';cur=k;const v=VIEWS[k];document.getElementById('m-title').textContent=v.t;
+  document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on',b.dataset.v===k));
+  const pts=F.filter(p=>p.mapped&&(!v.z||p.zone===v.z)).map(p=>[p.lat,p.lon]);
+  labels(v.z||null);setSel(null);
+  map.fitBounds(L.latLngBounds(pts).pad(v.pad||.08),{padding:[20,20],maxZoom:13})}
+function setSel(id){if(sel&&markers[sel])markers[sel].setIcon(pinIcon(P[sel]));sel=id;if(id&&markers[id])markers[id].setIcon(pinIcon(P[id],true))}
+function focusPin(id){const p=P[id];document.getElementById('m-title').textContent=p.name;document.querySelectorAll('#views button').forEach(b=>b.classList.remove('on'));
+  labels(null,id);map.setView([p.lat,p.lon],15);setSel(id)}
+
+/* ---------- location page ---------- */
+const TY=p=>p.type==='Prayer House'?tr(C.ui.prayerHouse):tr(C.ui.church);
+function locPage(p){const i=F.indexOf(p),prev=F[(i-1+F.length)%F.length],next=F[(i+1)%F.length];
+  const near=p.mapped?F.filter(x=>x.mapped&&x.id!==p.id).map(x=>[x,km(p,x)]).sort((a,b)=>a[1]-b[1]).slice(0,5):[];
+  const svc=(p.services||[]).map(s=>{const m=s.when.match(/^(\w{3})(?:-(\w{3}))?\s+(.*)$/);const d=m?tr(C.days[m[1]]||{en:m[1]})+(m[2]?'–'+tr(C.days[m[2]]||{en:m[2]}):''):'';const sv=LG==='en'||!C.services[s.service]?s.service:C.services[s.service][LG];return `<tr><td>${esc(d)}</td><td>${esc(m?m[3]:s.when)}</td><td>${esc(sv)}</td></tr>`}).join('');
+  const el=document.getElementById('p-loc');
+  el.innerHTML=`<div class="lhead"><span class="ty" style="background:${ZC[p.zone]}">${TY(p).toUpperCase()}</span> <span class="sub">No. ${p.no} &middot; ${p.id}</span>
+  <h1>${esc(p.name)}</h1><div class="sub">${tr(A.sub)}</div></div>
+  <div class="lgrid"><div class="photo" ${p.photo?`style="background-image:url('${p.photo}')"`:''}>${p.photo?`<span class="cap">${tr(A.photo)}</span>`:tr(A.noPhoto)}</div>
+  ${p.kodlokasi?`<div class="klc"><div class="c">${tr(A.klc)}</div><div class="v">${esc(p.kodlokasi)}</div><div class="ll">${p.lat.toFixed(6)}, ${p.lon.toFixed(6)}</div>
+    <a class="qr" href="${p.kodlokasi_url}" target="_blank" rel="noopener">${qrsvg(p.kodlokasi_url,4)}</a>
+    <div class="row"><a class="btn sky" href="${p.kodlokasi_url}" target="_blank" rel="noopener">${tr(A.openKL)} &rsaquo;</a><button class="cp" onclick="copyCode('${p.kodlokasi}',this)">${tr(A.copy)}</button></div></div>`
+  :`<div class="klc none"><div class="c" style="color:var(--red)">KODLOKASI</div><b>${tr(A.await)}</b>${tr(A.awaitD)}</div>`}</div>
+  <div class="lgrid2"><div>
+    <h3>${tr(A.addr)}</h3><div>${p.address?esc(p.address):`<span class="nst">${tr(A.ns)}</span>`}</div>
+    <h3>${tr(A.svc)}</h3>${svc?`<table class="svc">${svc}</table>`:`<span class="nst">${tr(A.ns)}</span>`}
+    ${p.contact?`<h3>Contact</h3><div><a class="tel" href="tel:${esc(p.contact.replace(/[^+\d]/g,''))}">${esc(p.contact)}</a></div>`:''}
+    ${p.info?`<h3>Additional information</h3><div class="info">${esc(p.info)}</div>`:''}
+    ${(p.social||[]).length?`<h3>Follow us</h3><div class="soc">${p.social.map(socBtn).join('')}</div>`:''}
+    ${p.notes&&LG==='en'?`<div class="note">${esc(p.notes)}</div>`:''}
+  </div><div>
+    ${p.mapped?`<div class="mini-cap">${tr(A.mini)}</div><div id="mini" onclick="go('map/${p.id}')"></div>`:''}
+    <div class="lnav"><a class="btn navy" href="#directory">&lsaquo; ${tr(A.dir)}</a>${p.mapped?`<a class="btn sky" href="#map/${p.id}">${tr(A.mapB)}</a>`:'<span></span>'}
+    <a class="btn lt" href="#${prev.id}">&lsaquo; ${tr(A.prev)}</a><a class="btn lt" href="#${next.id}">${tr(A.next)} &rsaquo;</a></div>
+  </div></div>
+  ${near.length?`<h3 style="margin-top:22px">${tr(A.near)} &nbsp;<span style="font-weight:400;text-transform:none;color:var(--grey)">${tr(A.straight)}</span></h3><div class="near">${near.map(([o,k])=>`<a href="#${o.id}">${mk(o)}<div>${esc(o.name)}<span>${k.toFixed(1)} km</span></div></a>`).join('')}</div>`:''}
+  <div class="note">${tr(A.note)}</div>`;
+  if(mini){mini.remove();mini=null}
+  if(p.mapped){mini=L.map('mini',{zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,touchZoom:false,tap:false}).setView([p.lat,p.lon],11);
+    if(OUT)L.geoJSON(OUT,{interactive:false,style:f=>({color:'#5F7A99',weight:1,fillColor:/kalimantan|brunei/.test(f.properties.name)?'#E6E6E1':'#FFFDF5',fillOpacity:1})}).addTo(mini);
+    if(DIST)L.geoJSON({type:'FeatureCollection',features:DIST.features.filter(f=>f.properties.kind==='boundary')},{interactive:false,style:{color:'#9AA3AE',weight:1,dashArray:'4 3'}}).addTo(mini);
+    F.filter(x=>x.mapped&&x.id!==p.id).forEach(x=>L.circleMarker([x.lat,x.lon],{radius:3,color:'#9AA3AE',fillColor:'#9AA3AE',fillOpacity:1,weight:0,interactive:false}).addTo(mini));
+    L.marker([p.lat,p.lon],{icon:pinIcon(p),interactive:false}).addTo(mini)}
+}
+const SOCI={facebook:['Facebook','#1877F2','M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H6v4h3v9h4v-9h3l1-4h-4V9c0-.6.4-1 1-1z'],instagram:['Instagram','#E1306C','M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 2C9.3 2 9 2 7.9 2.1 3.6 2.3 2.3 3.6 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.2 4.3 1.5 5.6 5.8 5.8C9 22 9.3 22 12 22s3 0 4.1-.1c4.3-.2 5.6-1.5 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.2-4.3-1.5-5.6-5.8-5.8C15 2 14.7 2 12 2z'],tiktok:['TikTok','#111','M16.6 5.8A4.3 4.3 0 0115.5 3h-3.1v12.4a2.6 2.6 0 11-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 105 5.7V9.1a7.3 7.3 0 004.3 1.4V7.4a4.3 4.3 0 01-3.3-1.6z'],youtube:['YouTube','#FF0000','M23 7.2s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.3-1C16.6 3.6 12 3.6 12 3.6s-4.6 0-7.8.3c-.4.1-1.4.1-2.3 1C1.2 5.6 1 7.2 1 7.2S.8 9 .8 10.9v1.8c0 1.9.2 3.7.2 3.7s.2 1.6.9 2.3c.9.9 2 .9 2.5 1 1.8.2 7.6.2 7.6.2s4.6 0 7.8-.3c.4-.1 1.4-.1 2.3-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.7v-1.8C23.2 9 23 7.2 23 7.2zM9.7 14.6V8.3l6 3.2-6 3.1z'],whatsapp:['WhatsApp','#25D366','M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.6-.1 1.2z'],x:['X','#111','M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z'],website:['Website','#0784A8','M12 2a10 10 0 100 20 10 10 0 000-20zm6.9 6h-3a15.6 15.6 0 00-1.4-3.6A8 8 0 0118.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 010-4h3.4a16.5 16.5 0 000 4H4.3zm.8 2h3a15.6 15.6 0 001.4 3.6A8 8 0 015.1 16zm3-8h-3a8 8 0 014.4-3.6C8.9 5.5 8.4 6.7 8.1 8zM12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 010-4h4.6a14.7 14.7 0 010 4zm.2 5.6c.6-1.1 1.1-2.3 1.4-3.6h3a8 8 0 01-4.4 3.6zm1.8-5.6a16.5 16.5 0 000-4h3.4a8.2 8.2 0 010 4h-3.4z']};
+function socBtn(s){const m=SOCI[s.platform]||SOCI.website;return `<a href="${esc(s.url)}" target="_blank" rel="noopener" style="background:${m[1]}"><svg viewBox="0 0 24 24"><path d="${m[2]}"/></svg>${m[0]}</a>`}
+function copyCode(c,b){navigator.clipboard&&navigator.clipboard.writeText(c).then(()=>{b.textContent=tr(A.copied);setTimeout(()=>b.textContent=tr(A.copy),1500)})}
+</script>
+</body>
+</html>
