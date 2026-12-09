@@ -37,7 +37,7 @@ textarea{min-height:80px;resize:vertical}
 .kl{display:flex;gap:8px}.kl input{font-family:Consolas,monospace;font-weight:700}
 .rows .r{display:flex;gap:8px;margin-bottom:6px}.r.soc .det{flex:0 0 auto;align-self:center;color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;min-width:0}.inf{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;background:#FAFBFD}.inf .r{display:flex;gap:8px;margin-bottom:6px}.inf .r input{font-weight:600}.inf textarea{min-height:70px}.rows .r input,.rows .r select{flex:1}.rows .r button{flex:0 0 auto}
 .x{background:#fff;border:1px solid var(--line);border-radius:8px;width:34px;cursor:pointer;color:var(--red);font-size:16px}
-.ph{display:flex;gap:14px;align-items:center}.ph img{width:180px;height:120px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#eee}
+.ph{display:flex;gap:14px;align-items:center}.ph{align-items:flex-start}
 .foot{display:flex;gap:10px;justify-content:space-between;margin-top:20px;align-items:center}
 .msg{padding:10px 12px;border-radius:8px;margin:10px 0;display:none}.msg.on{display:block}.msg.ok{background:#E8F5E9;color:var(--green)}.msg.err{background:#FDECEA;color:var(--red)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
@@ -55,7 +55,16 @@ textarea{min-height:80px;resize:vertical}
 .gap .bar2{height:4px;background:#E7ECF3;border-radius:3px;margin-top:5px}.gap .bar2 i{display:block;height:4px;border-radius:3px;background:var(--green)}
 .gap.all b{color:var(--green)}.gap .hint{font-size:11px;color:var(--grey)}
 .showing{font-size:13px;color:var(--grey);margin:-4px 0 8px}.showing a{color:var(--teal);cursor:pointer;font-weight:600}
-.tw{border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.05)}table.ck{overflow:visible}table.ck thead th{position:sticky;top:var(--stick2,280px);z-index:5;box-shadow:0 1px 0 var(--line)}th .sh{display:none}@media(max-width:1000px){header,nav{position:static!important}}@media(max-width:760px){.ph{flex-wrap:wrap}.ph>div,#phfile{min-width:0;max-width:100%}.sheet{padding:16px 12px;width:100%;max-width:100%}.grid>*,.rows .r>*,.kl>*,.inf .r>*{min-width:0}.kl{flex-wrap:wrap}.kl .btn{flex:0 0 auto}.foot{flex-wrap:wrap}.foot .btn{flex:1 1 auto}#emap{height:260px}th .lg{display:none}th .sh{display:inline}.tno,.ted{display:none}main{padding:12px 8px}td.tnm{cursor:pointer;font-size:12.5px;padding:7px 4px;max-width:118px;word-break:normal;overflow-wrap:break-word}td.tnm .muted{font-size:10.5px}td.tnm .mono{display:none}table.ck th{padding:8px 4px}table.ck td.c,table.ck th.c{width:29px;padding:6px 0;font-size:9.5px;letter-spacing:0}table.ck td.c span{width:22px;height:22px;line-height:22px;font-size:11px}.legend::after{content:' Tap a branch name to edit it.'}}@media(max-width:600px){header .brand img{height:22px}header .ttl{font-size:15px;padding-left:10px}header .demo{font-size:9.5px;padding:2px 6px}header a.back{padding:6px 10px;font-size:12px;white-space:nowrap}header .lg2{display:none}header{padding:10px 12px;gap:10px}#topbar>span:first-child{display:none}}
+.tw{border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.05)}table.ck{overflow:visible}table.ck thead th{position:sticky;top:var(--stick2,280px);z-index:5;box-shadow:0 1px 0 var(--line)}th .sh{display:none}@media(max-width:1000px){header,nav{position:static!important}}#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);z-index:3000;display:flex;gap:12px;align-items:center;background:#1E7B3A;color:#fff;padding:12px 14px 12px 16px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14.5px;max-width:calc(100vw - 32px);transition:transform .3s}#toast.on{transform:translate(-50%,0)}#toast span{font-weight:800;font-size:18px}#toast a{color:#fff;font-weight:700;margin-left:6px}#toast button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer;padding:0 4px}tr.flash td{animation:fl2 2s ease-out}@keyframes fl2{0%,40%{background:#FFF4CC}100%{background:transparent}}
+.phwrap{flex:0 0 320px;max-width:100%}.frame{position:relative;width:320px;max-width:100%;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#E7ECF3;cursor:grab;touch-action:none;user-select:none}
+.frame.drag{cursor:grabbing}.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;display:block}.frame img[src=""],.frame img:not([src]){display:none}
+.frame .fhint{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:2px 8px;border-radius:99px;pointer-events:none}
+.frame.empty{cursor:default}.frame.empty .fhint{display:none}.frame.empty::after{content:'No photo yet';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8A94A3;font-size:13px}
+.zrow{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;color:var(--grey)}.zrow input{flex:1;min-width:0;padding:0}.zb{width:28px;height:28px;border:1px solid var(--line);background:#fff;border-radius:6px;font-size:16px;line-height:1;cursor:pointer}
+.zrow .lnk{background:none;border:0;color:var(--teal);font-weight:600;cursor:pointer;font-size:12px}.zrow.off{opacity:.4;pointer-events:none}
+.r.svc2{display:grid;grid-template-columns:90px 104px 18px 130px 128px 1fr 34px;gap:6px;align-items:center}.r.svc2 .to{text-align:center;color:var(--grey);font-size:12px}.r.svc2 .free{grid-column:2/5}
+@media(max-width:760px){.r.svc2{grid-template-columns:1fr 1fr 1fr 34px;padding:8px;border:1px solid var(--line);border-radius:10px;background:#FAFBFD;margin-bottom:8px}.r.svc2 .to{display:none}.r.svc2 .x{grid-column:4;grid-row:1}.r.svc2 .rp{grid-column:1;grid-row:2}.r.svc2 .nm{grid-column:2/5;grid-row:2}.r.svc2 .free{grid-column:2/4;grid-row:1}}
+@media(max-width:760px){.ph{flex-wrap:wrap}.ph>div,#phfile{min-width:0;max-width:100%}.sheet{padding:16px 12px;width:100%;max-width:100%}.grid>*,.rows .r>*,.kl>*,.inf .r>*{min-width:0}.kl{flex-wrap:wrap}.kl .btn{flex:0 0 auto}.foot{flex-wrap:wrap}.foot .btn{flex:1 1 auto}#emap{height:260px}th .lg{display:none}th .sh{display:inline}.tno,.ted{display:none}main{padding:12px 8px}td.tnm{cursor:pointer;font-size:12.5px;padding:7px 4px;max-width:118px;word-break:normal;overflow-wrap:break-word}td.tnm .muted{font-size:10.5px}td.tnm .mono{display:none}table.ck th{padding:8px 4px}table.ck td.c,table.ck th.c{width:29px;padding:6px 0;font-size:9.5px;letter-spacing:0}table.ck td.c span{width:22px;height:22px;line-height:22px;font-size:11px}.legend::after{content:' Tap a branch name to edit it.'}}@media(max-width:600px){header .brand img{height:22px}header .ttl{font-size:15px;padding-left:10px}header .demo{font-size:9.5px;padding:2px 6px}header a.back{padding:6px 10px;font-size:12px;white-space:nowrap}header .lg2{display:none}header{padding:10px 12px;gap:10px}#topbar>span:first-child{display:none}}
 table.ck td.c,table.ck th.c{text-align:center;padding:9px 4px;font-size:11px;width:62px}
 table.ck td.c span{display:inline-block;width:24px;height:24px;line-height:24px;border-radius:50%;font-weight:700;font-size:13px}
 .legend .y,table.ck .y{color:var(--green);background:#E8F5E9}.legend .n,table.ck .n{color:var(--red);background:#FDECEA;cursor:pointer}
@@ -115,7 +124,10 @@ table.ck .n:hover{background:var(--red);color:#fff}.legend span{display:inline-b
     <div class="full"><label>Service times</label><div class="rows" id="svc"></div><button class="btn ghost" type="button" id="addsvc">+ Add service time</button></div>
     <div class="full"><label>Additional information</label><div class="muted" style="margin:-2px 0 8px;font-size:12px">Add as many sections as you need, each with its own title, e.g. <i>Church history</i>, <i>Parking</i>, <i>How to get here</i>.</div><div id="info"></div><button class="btn ghost" type="button" id="addinfo">+ Add section</button></div>
     <div class="full"><label>Website and social media</label><div class="muted" style="margin:-2px 0 8px;font-size:12px">Paste the page address. The right button (Facebook, Instagram, TikTok, YouTube, WhatsApp, X or Website) is picked automatically.</div><div class="rows" id="soc"></div><button class="btn ghost" type="button" id="addsoc">+ Add link</button></div>
-    <div class="full"><label>Photo</label><div class="ph"><img id="phimg" alt=""><div><input type="file" id="phfile" accept="image/jpeg,image/png"><div class="muted" style="margin-top:6px">JPG or PNG. Large photos are resized automatically.</div>
+    <div class="full"><label>Photo</label><div class="ph"><div class="phwrap"><div class="frame" id="phfr" title="Drag to move the photo"><img id="phimg" alt="" draggable="false"><span class="fhint">Drag to adjust</span></div>
+      <div class="zrow" id="phctl"><span>Zoom</span><button type="button" class="zb" id="phzm" aria-label="Zoom out">−</button><input type="range" id="phz" min="1" max="2.5" step="0.05" value="1"><button type="button" class="zb" id="phzp" aria-label="Zoom in">+</button><button type="button" class="lnk" id="phreset">Reset</button></div></div>
+      <div><input type="file" id="phfile" accept="image/jpeg,image/png"><div class="muted" style="margin-top:6px">JPG or PNG. Large photos are resized automatically.</div>
+      <div class="muted" style="margin-top:6px"><b>Framing:</b> drag the photo to choose which part shows on the church page. Use Zoom to fill the frame.</div>
       <button class="btn ghost" type="button" id="phdel" style="margin-top:8px">Remove photo</button></div></div></div>
   </div>
   <div class="foot"><button class="btn red" id="del" type="button">Delete branch</button><span style="flex:1"></span><button class="btn ghost" id="cancel" type="button">Cancel</button><button class="btn navy" id="save" type="button">Save and publish</button></div>
@@ -141,6 +153,7 @@ const $=s=>document.querySelector(s);const esc=s=>(s??'').toString().replace(/[&
 let CH=[],EV=[],PUB='',cur=null,emap=null,pin=null;
 async function api(path,opt={}){const r=await fetch(path,{...opt,headers:{'content-type':'application/json',...(opt.headers||{})}});let d;try{d=await r.json()}catch(e){d={error:'Unexpected response ('+r.status+')'}}if(!r.ok)throw new Error(d.error||('Error '+r.status));return d}
 function photoUrl(p){if(!p)return '';if(/^https?:/.test(p))return p;if(p.startsWith('/media/'))return p;return PUB?PUB.replace(/\/$/,'')+'/'+p.replace(/^\//,''):''}
+function toast(h){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t)}t.innerHTML=`<span>✓</span><div>${h}</div><button type="button" aria-label="Close">×</button>`;t.querySelector('button').onclick=()=>t.classList.remove('on');t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),10000)}
 function msg(el,t,ok){el.textContent=t;el.className='msg on '+(ok?'ok':'err')}
 
 /* tabs */
@@ -169,7 +182,7 @@ function draw(){drawGaps();const q=$('#q').value.trim().toLowerCase(),z=$('#fz')
   $('#showing').innerHTML=`Showing ${rows.length} branch${rows.length===1?'':'es'}${gl?' '+gl:''}${z?' in '+esc(z):''}${gap?' · <a id="clr">show all</a>':''}`;
   if($('#clr'))$('#clr').onclick=()=>{gap='';draw()};
   $('#list').innerHTML=rows.map(c=>{const sc=score(c),pc=Math.round(sc/CHK.length*100),col=pc===100?'var(--green)':pc>=50?'var(--amber)':'var(--red)';
-   return `<tr><td class="tph"><div class="thumb" onclick="edit('${c.id}','photo')" style="${c.photo?`background-image:url('${photoUrl(c.photo)}')`:''}">${c.photo?'':'no photo'}</div></td><td class="tno">${c.no}</td>
+   return `<tr><td class="tph"><div class="thumb" onclick="edit('${c.id}','photo')" style="${c.photo?`background-image:url('${photoUrl(c.photo)}');background-position:${(c.photo_pos||'50 50').split(' ').slice(0,2).map(v=>v+'%').join(' ')}`:''}">${c.photo?'':'no photo'}</div></td><td class="tno">${c.no}</td>
    <td class="tnm" onclick="if(innerWidth<=760)edit('${c.id}')"><b>${esc(c.name)}</b><div class="muted">${esc(c.zone)}${c.subzone?' · '+esc(c.subzone):''}${c.kodlokasi?' · <span class="mono">'+esc(c.kodlokasi)+'</span>':''}</div></td>
    <td class="hide"><div class="pct"><i><b style="width:${pc}%;background:${col}"></b></i>${sc}/${CHK.length}</div></td>
    ${CHK.map(([k,l,f])=>`<td class="c">${f(c)?'<span class="y" title="'+l+'">✓</span>':`<span class="n" title="Add ${l.toLowerCase()}" onclick="edit('${c.id}','${k}')">✗</span>`}</td>`).join('')}
@@ -177,7 +190,24 @@ function draw(){drawGaps();const q=$('#q').value.trim().toLowerCase(),z=$('#fz')
 $('#q').oninput=draw;$('#fz').onchange=draw;$('#srt').onchange=draw;
 $('#fill').onclick=async()=>{const b=$('#fill');b.disabled=true;b.textContent='Filling…';try{const r=await api('/api/kod/fill',{method:'POST',body:'{}'});alert(`Filled ${r.filled} code(s).`+(r.errors.length?'\n\nProblems:\n'+r.errors.join('\n'):''))}catch(e){alert(e.message)}b.disabled=false;loadChurches()};
 
-function svcRow(s={}){const d=document.createElement('div');d.className='r';d.innerHTML=`<input type="text" placeholder="When, e.g. Sat 9.00am - 11.00am" value="${esc(s.when)}"><input type="text" placeholder="Service, e.g. Sabbath Service" value="${esc(s.service)}"><button class="x" type="button" title="Remove">×</button>`;d.querySelector('button').onclick=()=>d.remove();$('#svc').appendChild(d)}
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const TIMES=(()=>{const a=[];for(let m=5*60;m<=23*60;m+=15){const h=Math.floor(m/60),mm=m%60,h12=((h+11)%12)+1;a.push(`${h12}.${String(mm).padStart(2,'0')}${h<12?'am':'pm'}`)}return a})();
+const REP={'':'Every week',' (every 2 weeks)':'Every 2 weeks',' (monthly)':'Monthly'};
+function parseWhen(w){const m=/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\w*\s+(\d{1,2})[.:](\d{2})\s*(am|pm)(?:\s*-\s*(\d{1,2})[.:](\d{2})\s*(am|pm))?\s*(\((?:every 2 weeks|monthly)\))?\s*$/i.exec((w||'').trim());
+  if(!m)return null;const t=(h,mi,ap)=>`${+h}.${mi}${ap.toLowerCase()}`;return{day:m[1][0].toUpperCase()+m[1].slice(1,3).toLowerCase(),start:t(m[2],m[3],m[4]),end:m[5]?t(m[5],m[6],m[7]):'',rep:m[8]?' '+m[8].toLowerCase():''}}
+function opts(list,sel,labels){return list.map((v,k)=>`<option value="${esc(v)}"${v===sel?' selected':''}>${esc(labels?labels[k]:v)}</option>`).join('')}
+function svcRow(s={}){const d=document.createElement('div');d.className='r svc2';const p=s.when?parseWhen(s.when):{day:'Sat',start:'9.00am',end:'11.00am',rep:''};const free=s.when&&!p;
+  const P=p||{day:'Sat',start:'9.00am',end:'11.00am',rep:''};const ts=TIMES.includes(P.start)?TIMES:[P.start,...TIMES],te=!P.end||TIMES.includes(P.end)?TIMES:[P.end,...TIMES];
+  d.innerHTML=`<select class="day" aria-label="Day">${opts([...DAYS,'other'],free?'other':P.day,[...DAYS,'Other…'])}</select>
+   <select class="t1" aria-label="Start time">${opts(ts,P.start)}</select><span class="to">to</span>
+   <select class="t2" aria-label="End time">${opts(['',...te],P.end,['No end time',...te])}</select>
+   <select class="rp" aria-label="How often">${opts(Object.keys(REP),P.rep,Object.values(REP))}</select>
+   <input type="text" class="free" placeholder="Type the day and time" value="${free?esc(s.when):''}">
+   <input type="text" class="nm" placeholder="Service name, e.g. Sabbath Service" value="${esc(s.service)}"><button class="x" type="button" title="Remove">×</button>`;
+  const sync=()=>{const o=d.querySelector('.day').value==='other';d.querySelector('.free').style.display=o?'':'none';['.t1','.to','.t2','.rp'].forEach(c=>d.querySelector(c).style.display=o?'none':'')};
+  d.querySelector('.day').onchange=sync;sync();d.querySelector('.x').onclick=()=>d.remove();$('#svc').appendChild(d)}
+function svcWhen(d){if(d.querySelector('.day').value==='other')return d.querySelector('.free').value.trim();const en=d.querySelector('.t2').value;
+  return `${d.querySelector('.day').value} ${d.querySelector('.t1').value}${en?' - '+en:''}${d.querySelector('.rp').value}`}
 function detectSocial(u){u=String(u||'').trim();if(!u)return null;if(/^[+\d][\d\s-]{6,}$/.test(u))return{platform:'whatsapp',url:'https://wa.me/'+u.replace(/[^\d]/g,'').replace(/^0/,'60')};
   if(!/^(https?:|tel:|mailto:)/i.test(u))u='https://'+u.replace(/^\/+/,'');let h='';try{h=new URL(u).hostname.toLowerCase().replace(/^(www|m|mobile|web)\./,'')}catch(e){return null}
   const R=[['facebook',/(^|\.)(facebook\.com|fb\.com|fb\.me|fb\.watch)$/],['instagram',/(^|\.)(instagram\.com|instagr\.am)$/],['tiktok',/(^|\.)tiktok\.com$/],['youtube',/(^|\.)(youtube\.com|youtu\.be)$/],['whatsapp',/(^|\.)(wa\.me|whatsapp\.com)$/],['x',/(^|\.)(x\.com|twitter\.com)$/]];
@@ -208,7 +238,7 @@ function openEditor(c){cur=c;$('#edm').className='msg';$('#edt').textContent=c.i
   $('#info').innerHTML='';infoArr(c.info).forEach(infoRow);if(!$('#info').children.length)infoRow();$('#f-kod').value=c.kodlokasi||'';$('#klnote').textContent='The KodLokasi code fills in automatically when you place the pin.';
   $('#svc').innerHTML='';(JSON.parse(c.services||'[]')).forEach(svcRow);if(!$('#svc').children.length)svcRow();
   $('#soc').innerHTML='';(JSON.parse(c.social||'[]')).forEach(socRow);
-  cur.photo=c.photo||null;$('#phimg').src=photoUrl(cur.photo);$('#phfile').value='';$('#del').style.display=c.id?'':'none';
+  cur.photo=c.photo||null;setPos(c.photo_pos);$('#phimg').src=photoUrl(cur.photo);phState();$('#phfile').value='';$('#del').style.display=c.id?'':'none';
   $('#ed').classList.add('on');
   setTimeout(()=>{if(!emap){emap=L.map('emap').setView([5.6,116.6],7);L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri'}).addTo(emap);
       L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19}).addTo(emap);emap.on('click',e=>setLoc(e.latlng.lat,e.latlng.lng))}
@@ -217,23 +247,37 @@ function openEditor(c){cur=c;$('#edm').className='msg';$('#edt').textContent=c.i
 const FOCUS={photo:'#phfile',pin:'#emap',kod:'#f-kod',address:'#f-address',svc:'#svc',contact:'#f-contact',social:'#soc',info:'#info'};
 window.edit=(id,field)=>{openEditor(CH.find(c=>c.id===id));if(field&&FOCUS[field])setTimeout(()=>{let el=$(FOCUS[field]);if(field==='social'&&!$('#soc').children.length){socRow();el=$('#soc .r input')}
   const box=el.closest('.full,.grid>div')||el;box.scrollIntoView({behavior:'smooth',block:'center'});box.classList.remove('flash');void box.offsetWidth;box.classList.add('flash');
-  if(field==='svc')el=$('#svc input');if(field==='info')el=$('#info textarea');if(el&&el.focus&&field!=='pin'&&field!=='photo')el.focus({preventScroll:true})},250)};
+  if(field==='svc')el=$('#svc select');if(field==='info')el=$('#info textarea');if(el&&el.focus&&field!=='pin'&&field!=='photo')el.focus({preventScroll:true})},250)};
 $('#add').onclick=()=>openEditor({});$('#cancel').onclick=()=>$('#ed').classList.remove('on');
 
 $('#phfile').onchange=()=>{const f=$('#phfile').files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=async()=>{const sc=Math.min(1,1600/Math.max(im.width,im.height));const cv=document.createElement('canvas');cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
-  cv.toBlob(async b=>{try{msg($('#edm'),'Uploading photo…',true);const r=await fetch('/api/photo',{method:'POST',headers:{'content-type':'image/jpeg'},body:b});const d=await r.json();if(!r.ok)throw new Error(d.error);cur.photo=d.url;$('#phimg').src=d.url;msg($('#edm'),'Photo uploaded. Press “Save and publish” to keep it.',true)}catch(e){msg($('#edm'),e.message)}},'image/jpeg',.82)};im.src=rd.result};rd.readAsDataURL(f)};
-$('#phdel').onclick=()=>{cur.photo=null;$('#phimg').src=''};
+  cv.toBlob(async b=>{try{msg($('#edm'),'Uploading photo…',true);const r=await fetch('/api/photo',{method:'POST',headers:{'content-type':'image/jpeg'},body:b});const d=await r.json();if(!r.ok)throw new Error(d.error);cur.photo=d.url;$('#phimg').src=d.url;setPos(null);phState();msg($('#edm'),'Photo uploaded. Press “Save and publish” to keep it.',true)}catch(e){msg($('#edm'),e.message)}},'image/jpeg',.82)};im.src=rd.result};rd.readAsDataURL(f)};
+$('#phdel').onclick=()=>{cur.photo=null;$('#phimg').removeAttribute('src');setPos(null);phState()};
+let PX=50,PY=50,PZ=1;
+function setPos(v){const n=String(v||'50 50 1').split(/\s+/).map(Number);[PX,PY,PZ]=n.length===3&&n.every(Number.isFinite)?n:[50,50,1];applyPos()}
+function applyPos(){const im=$('#phimg');im.style.objectPosition=`${PX}% ${PY}%`;im.style.transform=`scale(${PZ})`;im.style.transformOrigin=`${PX}% ${PY}%`;$('#phz').value=PZ}
+function posStr(){return cur&&cur.photo?`${Math.round(PX*10)/10} ${Math.round(PY*10)/10} ${Math.round(PZ*100)/100}`:null}
+function phState(){const has=!!cur.photo;$('#phfr').classList.toggle('empty',!has);$('#phctl').classList.toggle('off',!has)}
+(()=>{const fr=$('#phfr');let st=null;
+  fr.addEventListener('pointerdown',e=>{if(!cur||!cur.photo)return;st={x:e.clientX,y:e.clientY,px:PX,py:PY};fr.setPointerCapture(e.pointerId);fr.classList.add('drag')});
+  fr.addEventListener('pointermove',e=>{if(!st)return;const w=fr.clientWidth,h=fr.clientHeight,k=1.6/PZ;
+    PX=Math.min(100,Math.max(0,st.px-(e.clientX-st.x)/w*100*k));PY=Math.min(100,Math.max(0,st.py-(e.clientY-st.y)/h*100*k));applyPos()});
+  const end=()=>{st=null;fr.classList.remove('drag')};fr.addEventListener('pointerup',end);fr.addEventListener('pointercancel',end);
+  $('#phz').oninput=()=>{PZ=+$('#phz').value;applyPos()};
+  $('#phzm').onclick=()=>{PZ=Math.max(1,Math.round((PZ-0.1)*100)/100);applyPos()};$('#phzp').onclick=()=>{PZ=Math.min(2.5,Math.round((PZ+0.1)*100)/100);applyPos()};
+  $('#phreset').onclick=()=>setPos(null)})();
 
 $('#save').onclick=async()=>{const ll=$('#f-ll').value.split(',').map(Number);
   const body={name:$('#f-name').value,type:$('#f-type').value,zone:$('#f-zone').value,subzone:$('#f-subzone').value,contact:$('#f-contact').value,address:$('#f-address').value,info:[...$('#info').children].map(d=>({title:d.querySelector('input').value.trim(),text:d.querySelector('textarea').value.trim()})).filter(x=>x.title||x.text),
     kodlokasi:$('#f-ll').value?$('#f-kod').value:'',lat:$('#f-ll').value?ll[0]:null,lon:$('#f-ll').value?ll[1]:null,photo:cur.photo,
-    services:[...$('#svc').children].map(d=>{const i=d.querySelectorAll('input');return{when:i[0].value,service:i[1].value}}),
+    services:[...$('#svc').children].map(d=>({when:svcWhen(d),service:d.querySelector('.nm').value.trim()})).filter(x=>x.when||x.service),photo_pos:posStr(),
     social:[...$('#soc').children].map(d=>detectSocial(d.querySelector('input').value)).filter(Boolean)};
   if(!body.name.trim()){msg($('#edm'),'Please enter the branch name.');return}
   const bad=[...$('#soc').children].map(d=>d.querySelector('input').value.trim()).find(v=>v&&!detectSocial(v));if(bad){msg($('#edm'),'This link does not look like a web address: '+bad);return}
   $('#save').disabled=true;try{const r=cur.id?await api('/api/churches/'+cur.id,{method:'PUT',body:JSON.stringify(body)}):await api('/api/churches',{method:'POST',body:JSON.stringify(body)});
-    const id=cur.id||r.id;await loadChurches();openEditor(CH.find(c=>c.id===id));msg($('#edm'),'Saved and published.',true);
-    if(PUB){$('#edm').insertAdjacentHTML('beforeend',` <a href="${PUB.replace(/\/$/,'')}/#${id}" target="_blank" rel="noopener">View the page ↗</a>`)}}
+    const id=cur.id||r.id,nm=body.name.trim();$('#ed').classList.remove('on');await loadChurches();
+    toast(`Saved and published: <b>${esc(nm)}</b>`+(PUB?` <a href="${PUB.replace(/\/$/,'')}/#${id}" target="_blank" rel="noopener">View the page ↗</a>`:''));
+    const row=[...document.querySelectorAll('#list tr')].find(tr=>tr.innerHTML.includes(`edit('${id}')`));if(row){row.scrollIntoView({block:'center',behavior:'smooth'});row.classList.remove('flash');void row.offsetWidth;row.classList.add('flash')}}
   catch(e){msg($('#edm'),e.message)}$('#save').disabled=false};
 $('#del').onclick=async()=>{if(!cur.id||!confirm(`Delete “${cur.name}”?\n\nIt will be hidden from the website and the atlas. You can restore it later from “Deleted branches”.`))return;try{await api('/api/churches/'+cur.id,{method:'DELETE'});$('#ed').classList.remove('on');loadChurches()}catch(e){alert(e.message)}};
 

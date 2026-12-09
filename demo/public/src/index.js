@@ -37,7 +37,7 @@ async function geojson(env) {
       address: c.address, kodlokasi: c.kodlokasi,
       kodlokasi_url: c.kodlokasi ? 'https://map.kodlokasi.my/' + c.kodlokasi : null,
       services: parseJSON(c.services, []), info: infoArr(c.info), contact: c.contact, social: parseJSON(c.social, []),
-      photo: c.photo, coord_source: c.coord_source, status: c.lat ? 'Located' : 'Awaiting coordinates',
+      photo: c.photo, photo_pos: c.photo_pos || null, coord_source: c.coord_source, status: c.lat ? 'Located' : 'Awaiting coordinates',
       notes: c.notes, lat: c.lat, lon: c.lon,
     };
     return { type: 'Feature', id: c.id, geometry: c.lat ? { type: 'Point', coordinates: [c.lon, c.lat] } : null, properties: p };

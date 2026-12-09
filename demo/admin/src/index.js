@@ -25,6 +25,12 @@ function detectSocial(u){u=String(u||'').trim();if(!u)return null;if(/^[+\d][\d\
   if(!/^(https?:|tel:|mailto:)/i.test(u))u='https://'+u.replace(/^\/+/,'');let h='';try{h=new URL(u).hostname.toLowerCase().replace(/^(www|m|mobile|web)\./,'')}catch(e){return null}
   const R=[['facebook',/(^|\.)(facebook\.com|fb\.com|fb\.me|fb\.watch)$/],['instagram',/(^|\.)(instagram\.com|instagr\.am)$/],['tiktok',/(^|\.)tiktok\.com$/],['youtube',/(^|\.)(youtube\.com|youtu\.be)$/],['whatsapp',/(^|\.)(wa\.me|whatsapp\.com)$/],['x',/(^|\.)(x\.com|twitter\.com)$/]];
   const m=R.find(r=>r[1].test(h));return{platform:m?m[0]:'website',url:u}}
+function cleanPos(v) {
+  const n = String(v || '').trim().split(/\s+/).map(Number);
+  if (n.length !== 3 || n.some((x) => !Number.isFinite(x))) return null;
+  const [x, y, z] = [Math.min(100, Math.max(0, n[0])), Math.min(100, Math.max(0, n[1])), Math.min(3, Math.max(1, n[2]))];
+  return x === 50 && y === 50 && z === 1 ? null : `${+x.toFixed(1)} ${+y.toFixed(1)} ${+z.toFixed(2)}`;
+}
 function cleanInfo(v) {
   let a = v;
   if (typeof v === 'string') { try { a = JSON.parse(v); } catch { a = v.trim() ? [{ title: '', text: v }] : []; } }
@@ -40,6 +46,7 @@ function clean(b) {
     zone: ZONES.includes(b.zone) ? b.zone : 'West Coast', subzone: s(b.subzone, 80), address: s(b.address, 400),
     lat: num(b.lat), lon: num(b.lon), kodlokasi: s(b.kodlokasi, 40), info: cleanInfo(b.info), contact: s(b.contact, 60),
     photo: s(b.photo, 300),
+    photo_pos: cleanPos(b.photo_pos),
     services: JSON.stringify((Array.isArray(b.services) ? b.services : []).slice(0, 20)
       .map((x) => ({ when: String(x.when || '').slice(0, 60), service: String(x.service || '').slice(0, 80) }))
       .filter((x) => x.when || x.service)),
@@ -78,10 +85,10 @@ async function api(request, env, email, url) {
     if (!c.name) return J({ error: 'Name is required.' }, 400);
     const mx = await env.DB.prepare('SELECT MAX(no) AS n FROM churches').first();
     const no = (mx && mx.n ? mx.n : 0) + 1, id = 'TJC-' + String(no).padStart(3, '0');
-    await env.DB.prepare(`INSERT INTO churches (id,no,name,type,state,zone,subzone,address,lat,lon,kodlokasi,services,info,contact,social,photo,coord_source,status,updated_at,updated_by)
-      VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,'Added by church admin',?17,?18,?19)`)
+    await env.DB.prepare(`INSERT INTO churches (id,no,name,type,state,zone,subzone,address,lat,lon,kodlokasi,services,info,contact,social,photo,coord_source,status,updated_at,updated_by,photo_pos)
+      VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,'Added by church admin',?17,?18,?19,?20)`)
       .bind(id, no, c.name, c.type, c.state, c.zone, c.subzone, c.address, c.lat, c.lon, c.kodlokasi, c.services, c.info, c.contact, c.social, c.photo,
-        c.lat ? 'Located' : 'Awaiting coordinates', new Date().toISOString(), email).run();
+        c.lat ? 'Located' : 'Awaiting coordinates', new Date().toISOString(), email, c.photo_pos).run();
     await audit(env, email, 'add', id, c.name);
     return J({ ok: true, id });
   }
@@ -90,9 +97,9 @@ async function api(request, env, email, url) {
     const c = clean(await request.json());
     if (!c.name) return J({ error: 'Name is required.' }, 400);
     const r = await env.DB.prepare(`UPDATE churches SET name=?2,type=?3,state=?4,zone=?5,subzone=?6,address=?7,lat=?8,lon=?9,kodlokasi=?10,services=?11,info=?12,contact=?13,social=?14,photo=?15,
-      status=?16,updated_at=?17,updated_by=?18 WHERE id=?1 AND deleted_at IS NULL`)
+      status=?16,updated_at=?17,updated_by=?18,photo_pos=?19 WHERE id=?1 AND deleted_at IS NULL`)
       .bind(mm[1], c.name, c.type, c.state, c.zone, c.subzone, c.address, c.lat, c.lon, c.kodlokasi, c.services, c.info, c.contact, c.social, c.photo,
-        c.lat ? 'Located' : 'Awaiting coordinates', new Date().toISOString(), email).run();
+        c.lat ? 'Located' : 'Awaiting coordinates', new Date().toISOString(), email, c.photo_pos).run();
     if (!r.meta.changes) return J({ error: 'Not found' }, 404);
     await audit(env, email, 'edit', mm[1], c.name);
     return J({ ok: true });
@@ -105,7 +112,7 @@ async function api(request, env, email, url) {
     return J({ ok: true });
   }
   if (p === '/api/churches/deleted' && m === 'GET') {
-    const { results } = await env.DB.prepare('SELECT id,no,name,zone,subzone,photo,deleted_at,deleted_by FROM churches WHERE deleted_at IS NOT NULL ORDER BY deleted_at DESC').all();
+    const { results } = await env.DB.prepare('SELECT id,no,name,zone,subzone,photo,photo_pos,deleted_at,deleted_by FROM churches WHERE deleted_at IS NOT NULL ORDER BY deleted_at DESC').all();
     return J(results);
   }
   mm = /^\/api\/churches\/(TJC-\d+)\/restore$/.exec(p);
