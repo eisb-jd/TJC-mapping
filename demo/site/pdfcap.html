@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>PDF capture</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="vendor/leaflet-1.9.4.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+html,body{margin:0;background:#fff;font-family:Arial,sans-serif}
+#grid{display:grid;gap:8px;padding:8px;grid-template-columns:repeat(var(--cols),var(--w))}
+.m{width:var(--w);height:var(--h);background:#1d2b36}
+.dlab span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;color:#fff;font:700 11px/1 Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none}
+#st{position:fixed;right:4px;bottom:2px;font-size:10px;color:#999}
+#badges{padding:40px;display:flex;gap:60px;align-items:center}
+#badges img{display:block}
+</style></head><body>
+<div id="grid"></div><div id="badges" hidden></div><div id="st">loading</div>
+<script>
+// ?w=310&h=292&cols=6&m=lat,lon,zoom;lat,lon,zoom...   or   ?badges=1
+const q=new URLSearchParams(location.search), st=document.getElementById('st');
+if(q.get('badges')){
+  const b=document.getElementById('badges');b.hidden=false;
+  b.innerHTML='<img id="ios" style="height:160px" src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg">'+
+              '<img id="gp" style="height:236px" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png">';
+  Promise.all([...b.querySelectorAll('img')].map(i=>i.decode())).then(()=>st.textContent='READY');
+} else {
+  const W=+q.get('w')||310,H=+q.get('h')||292,cols=+q.get('cols')||6;
+  const g=document.getElementById('grid');g.style.setProperty('--w',W+'px');g.style.setProperty('--h',H+'px');g.style.setProperty('--cols',cols);
+  const items=(q.get('m')||'').split(';').filter(Boolean).map(s=>s.split(',').map(Number));
+  let pending=0;const done=()=>{if(--pending===0)setTimeout(()=>st.textContent='READY',1200)};
+  fetch('data/districts.json').then(r=>r.json()).then(D=>{
+    items.forEach(([lat,lon,z])=>{
+      const d=document.createElement('div');d.className='m';g.appendChild(d);
+      const m=L.map(d,{zoomControl:false,attributionControl:false,zoomSnap:0,fadeAnimation:false,zoomAnimation:false,inertia:false}).setView([lat,lon],z);
+      [L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:17}),
+       L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,opacity:.85})]
+        .forEach(t=>{pending++;let fired=false;t.on('load',()=>{if(!fired){fired=true;done()}});t.addTo(m)});
+      L.geoJSON({type:'FeatureCollection',features:D.features.filter(f=>f.properties.kind==='boundary')},{interactive:false,style:{color:'#FFD45C',weight:1.6,opacity:.95,dashArray:'5 4'}}).addTo(m);
+      D.features.filter(f=>f.properties.kind==='label').forEach(f=>L.marker([f.geometry.coordinates[1],f.geometry.coordinates[0]],{interactive:false,keyboard:false,icon:L.divIcon({className:'dlab',html:'<span>'+f.properties.name+'</span>',iconSize:[0,0]})}).addTo(m));
+    });
+    if(!pending)st.textContent='READY';
+  });
+}
+</script></body></html>
