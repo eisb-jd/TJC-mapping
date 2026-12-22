@@ -18,11 +18,11 @@ html,body,#m{margin:0;height:100%;background:#1d2b36;font-family:Inter,Arial,san
 const q=new URLSearchParams(location.search);const P=s=>(q.get(s)||'').split(',').map(Number);
 const a=P('a'),b=P('b'),dist=q.get('d')||'';
 const m=L.map('m',{zoomControl:false,attributionControl:true,zoomSnap:0.25});
-const img=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,maxNativeZoom:19,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'}).addTo(m);
-L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,maxNativeZoom:19,opacity:.9}).addTo(m);
+const img=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,maxNativeZoom:+(q.get('nz')||17),attribution:'Imagery © Esri, Maxar, Earthstar Geographics'}).addTo(m);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,maxNativeZoom:+(q.get('nz')||17),opacity:.9}).addTo(m);
 L.control.scale({metric:true,imperial:false,maxWidth:180}).addTo(m);
 const z=+(q.get('z')||0);
-if(z)m.setView([(a[0]+b[0])/2,(a[1]+b[1])/2],z);else m.fitBounds(L.latLngBounds([a,b]),{padding:[230,230],maxZoom:19});
+if(z)m.setView([(a[0]+b[0])/2,(a[1]+b[1])/2],z);else m.fitBounds(L.latLngBounds([a,b]),{padding:[230,230],maxZoom:18});
 L.polyline([a,b],{color:'#FFD54F',weight:4,dashArray:'8 7'}).addTo(m);
 const dot=(p,c)=>{L.circleMarker(p,{radius:11,color:'#fff',weight:3,fillColor:c,fillOpacity:1}).addTo(m);L.circleMarker(p,{radius:3,color:'#fff',weight:0,fillColor:'#fff',fillOpacity:1}).addTo(m)};
 dot(a,'#1565C0');dot(b,'#D32F2F');
