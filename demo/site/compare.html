@@ -12,6 +12,7 @@ html,body,#m{margin:0;height:100%;background:#1d2b36;font-family:Inter,Arial,san
 .lab.e.flip,.lab.n.flip{transform:translate(-50%,22px)}
 .dist{position:absolute;transform:translate(-50%,-50%);background:#FFD54F;color:#111;font:800 15px Inter,Arial,sans-serif;padding:4px 10px;border-radius:99px;box-shadow:0 2px 6px rgba(0,0,0,.5);white-space:nowrap}
 .leaflet-control-scale-line{font:700 13px Inter,Arial,sans-serif;background:rgba(255,255,255,.9);border-color:#111}
+.dist2{background:#FFD54F;color:#111;font:700 16px Inter,Arial,sans-serif;padding:8px 14px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.5);margin:14px 0 0 14px!important}.dist2 b{font-weight:900}
 #ready{display:none}
 </style></head><body><div id="m"></div><div id="ready">ready</div>
 <script>
@@ -30,6 +31,6 @@ const upper=a[0]>=b[0];
 const tag=(p,cls,t,s,flip)=>L.marker(p,{interactive:false,keyboard:false,icon:L.divIcon({className:'',iconSize:[0,0],html:`<div class="lab ${cls}${flip?' flip':''}">${t}<small>${s}</small></div>`})}).addTo(m);
 tag(a,'e','EXISTING (in atlas)',a[0].toFixed(6)+', '+a[1].toFixed(6),!upper);
 tag(b,'n','NEW (from church)',b[0].toFixed(6)+', '+b[1].toFixed(6),upper);
-if(dist){const mid=[(a[0]+b[0])/2,(a[1]+b[1])/2];L.marker(mid,{interactive:false,keyboard:false,icon:L.divIcon({className:'',iconSize:[0,0],html:`<div class="dist">${dist} m apart</div>`})}).addTo(m)}
+if(dist){const c=L.control({position:'topleft'});c.onAdd=()=>{const d=L.DomUtil.create('div','dist2');d.innerHTML=`Distance between the two points: <b>${dist} m</b>`;return d};c.addTo(m)}
 let pend=0;img.on('loading',()=>{pend++});img.on('load',()=>{document.getElementById('ready').style.display='block';document.title='ready'});
 </script></body></html>
