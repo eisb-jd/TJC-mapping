@@ -30,9 +30,11 @@ if(q.get('badges')){
     items.forEach(([lat,lon,z])=>{
       const d=document.createElement('div');d.className='m';g.appendChild(d);
       const m=L.map(d,{zoomControl:false,attributionControl:false,zoomSnap:0,fadeAnimation:false,zoomAnimation:false,inertia:false}).setView([lat,lon],z);
+      const imgOnly=q.get('img')==='1';
       [L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:17}),
-       L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,opacity:.85})]
+       ...(imgOnly?[]:[L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,opacity:.85})])]
         .forEach(t=>{pending++;let fired=false;t.on('load',()=>{if(!fired){fired=true;done()}});t.addTo(m)});
+      if(imgOnly)return;
       L.geoJSON({type:'FeatureCollection',features:D.features.filter(f=>f.properties.kind==='boundary')},{interactive:false,style:{color:'#FFD45C',weight:1.6,opacity:.95,dashArray:'5 4'}}).addTo(m);
       // district names drawn on a canvas (keeps the page's text tree small)
       const cv=document.createElement('canvas');cv.width=W*2;cv.height=H*2;cv.style.cssText='position:absolute;left:0;top:0;width:'+W+'px;height:'+H+'px;z-index:650;pointer-events:none';d.appendChild(cv);
