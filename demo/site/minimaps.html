@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Atlas location maps</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="vendor/leaflet-1.9.4.css">
+<style>
+html,body{margin:0;background:#fff}
+#g{display:grid;grid-template-columns:repeat(4,420px);gap:8px;padding:8px}
+.m{width:420px;height:395px;background:#333}
+.dlab span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;color:#fff;font:700 11px/1 Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;text-shadow:0 0 3px #000,0 0 6px #000,0 0 2px #000;pointer-events:none}
+#st{position:fixed;right:4px;bottom:2px;font:10px Arial;color:#999}
+</style></head><body>
+<div id="g"></div><div id="st">loading</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const ZC={'West Coast':'#305088','Interior':'#3A9E5C','East Coast':'#00A3E0','Labuan':'#8A6BBE','Sarawak':'#D9822B'};
+const Q=new URLSearchParams(location.search), PAGE=+(Q.get('p')||0), PER=8;
+const E='https://server.arcgisonline.com/ArcGIS/rest/services/';
+function icon(p){const c=ZC[p.zone]||'#305088',n=p.no,fs=n>99?9:10.5;
+  const shape=p.type==='Prayer House'?`<path d="M14 2 L26.5 24 H1.5 Z" fill="${c}" stroke="#fff" stroke-width="2"/><text x="14" y="20.5" font-size="${fs-1}" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700">${n}</text>`
+   :`<circle cx="14" cy="14" r="11" fill="${c}" stroke="#fff" stroke-width="2"/><text x="14" y="17.8" font-size="${fs}" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700">${n}</text>`;
+  return L.divIcon({className:'',html:`<svg width="28" height="28" viewBox="0 0 28 28" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))">${shape}</svg>`,iconSize:[28,28],iconAnchor:[14,14]})}
+Promise.all([fetch('data/tjc_locations.geojson').then(r=>r.json()),fetch('data/districts.json').then(r=>r.json())]).then(([G,D])=>{
+  const all=G.features.map(f=>f.properties).filter(p=>p.lat);
+  const list=all.slice(PAGE*PER,PAGE*PER+PER);
+  let pending=0,done=0;const fin=()=>{done++;if(done>=pending)document.getElementById('st').textContent='READY '+list.map(p=>p.id).join(',')};
+  setTimeout(()=>{document.getElementById('st').textContent='READY '+list.map(p=>p.id).join(',')},20000);
+  const bound=D.features.filter(f=>f.properties.kind==='boundary'), labs=D.features.filter(f=>f.properties.kind==='label');
+  list.forEach(p=>{
+    const d=document.createElement('div');d.className='m';document.getElementById('g').appendChild(d);
+    const m=L.map(d,{zoomControl:false,attributionControl:false,zoomSnap:0,fadeAnimation:false,zoomAnimation:false,inertia:false});
+    let b;
+    if(p.zone==='Labuan')b=[[5.20,115.15],[5.40,115.35]];
+    else{const dl=p.state==='Sabah'?0.14:0.30,k=Math.cos(p.lat*Math.PI/180),dx=dl*420/395;b=[[p.lat-dl,p.lon-dx],[p.lat+dl,p.lon+dx]]}
+    m.fitBounds(b,{padding:[0,0],animate:false});
+    [L.tileLayer(E+'World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:17}),
+     L.tileLayer(E+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,opacity:.85})].forEach(t=>{pending++;t.once('load',fin);t.addTo(m)});
+    L.geoJSON({type:'FeatureCollection',features:bound},{interactive:false,style:{color:'#FFD45C',weight:1.8,opacity:.95,dashArray:'5 4'}}).addTo(m);
+    labs.forEach(f=>L.marker([f.geometry.coordinates[1],f.geometry.coordinates[0]],{interactive:false,keyboard:false,icon:L.divIcon({className:'dlab',html:'<span>'+f.properties.name+'</span>',iconSize:[0,0]})}).addTo(m));
+    all.filter(x=>x.id!==p.id).forEach(x=>L.circleMarker([x.lat,x.lon],{radius:4,color:'#fff',weight:1.2,fillColor:ZC[x.zone],fillOpacity:1,interactive:false}).addTo(m));
+    L.circleMarker([p.lat,p.lon],{radius:18,color:'#fff',weight:2,fillColor:'#FFFFFF',fillOpacity:.18,interactive:false}).addTo(m);
+    L.marker([p.lat,p.lon],{icon:icon(p),interactive:false,keyboard:false,zIndexOffset:1000}).addTo(m);
+  });
+});
+</script></body></html>
