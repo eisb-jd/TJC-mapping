@@ -12,7 +12,7 @@ html,body{margin:0;background:#fff;font-family:Arial,sans-serif}
 #badges{padding:40px;display:flex;gap:60px;align-items:center}
 #badges img{display:block}
 </style></head><body>
-<div id="grid"></div><div id="badges" hidden></div><div id="st">loading</div>
+<div id="grid" aria-hidden="true"></div><div id="badges" hidden></div><div id="st">loading</div>
 <script>
 // ?w=310&h=292&cols=6&m=lat,lon,zoom;lat,lon,zoom...   or   ?badges=1
 const q=new URLSearchParams(location.search), st=document.getElementById('st');
