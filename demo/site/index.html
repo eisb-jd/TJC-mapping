@@ -418,7 +418,7 @@ function locPage(p){const i=F.indexOf(p),prev=F[(i-1+F.length)%F.length],next=F[
     <div class="row"><a class="btn sky" href="${p.kodlokasi_url}" target="_blank" rel="noopener">${tr(A.openKL)} &rsaquo;</a><button class="cp" onclick="copyCode('${p.kodlokasi}',this)">${tr(A.copy)}</button></div></div>`
   :`<div class="klc none"><div class="c" style="color:var(--red)">KODLOKASI</div><b>${tr(A.await)}</b>${tr(A.awaitD)}</div>`}</div>
   <div class="lgrid2"><div>
-    <h3>${tr(A.addr)}</h3><div>${p.address?esc(p.address):`<span class="nst">${tr(A.ns)}</span>`}</div>
+    <h3>${tr(A.addr)}</h3><div class="info">${p.address?esc(p.address):`<span class="nst">${tr(A.ns)}</span>`}</div>
     <h3>${tr(A.svc)}</h3>${svc?`<table class="svc">${svc}</table>`:`<span class="nst">${tr(A.ns)}</span>`}
     ${p.contact?`<h3>Contact</h3><div><a class="tel" href="tel:${esc(p.contact.replace(/[^+\d]/g,''))}">${esc(p.contact)}</a></div>`:''}
     ${infoSecs(p.info).map(x=>`<h3>${esc(x.title||'Additional information')}</h3><div class="info">${esc(x.text)}</div>`).join('')}
