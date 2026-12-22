@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Location comparison</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="vendor/leaflet-1.9.4.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+html,body,#m{margin:0;height:100%;background:#1d2b36;font-family:Inter,Arial,sans-serif}
+.lab{position:absolute;white-space:nowrap;font:800 15px/1.15 Inter,Arial,sans-serif;color:#fff;padding:6px 10px;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.5);transform:translate(-50%,calc(-100% - 22px))}
+.lab small{display:block;font-weight:600;font-size:12px;opacity:.95}
+.lab.e{background:#1565C0}.lab.n{background:#D32F2F}
+.lab.e.flip,.lab.n.flip{transform:translate(-50%,22px)}
+.dist{position:absolute;transform:translate(-50%,-50%);background:#FFD54F;color:#111;font:800 15px Inter,Arial,sans-serif;padding:4px 10px;border-radius:99px;box-shadow:0 2px 6px rgba(0,0,0,.5);white-space:nowrap}
+.leaflet-control-scale-line{font:700 13px Inter,Arial,sans-serif;background:rgba(255,255,255,.9);border-color:#111}
+#ready{display:none}
+</style></head><body><div id="m"></div><div id="ready">ready</div>
+<script>
+const q=new URLSearchParams(location.search);const P=s=>(q.get(s)||'').split(',').map(Number);
+const a=P('a'),b=P('b'),dist=q.get('d')||'';
+const m=L.map('m',{zoomControl:false,attributionControl:true,zoomSnap:0.25});
+const img=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,maxNativeZoom:19,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'}).addTo(m);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,maxNativeZoom:19,opacity:.9}).addTo(m);
+L.control.scale({metric:true,imperial:false,maxWidth:180}).addTo(m);
+const z=+(q.get('z')||0);
+if(z)m.setView([(a[0]+b[0])/2,(a[1]+b[1])/2],z);else m.fitBounds(L.latLngBounds([a,b]),{padding:[230,230],maxZoom:19});
+L.polyline([a,b],{color:'#FFD54F',weight:4,dashArray:'8 7'}).addTo(m);
+const dot=(p,c)=>{L.circleMarker(p,{radius:11,color:'#fff',weight:3,fillColor:c,fillOpacity:1}).addTo(m);L.circleMarker(p,{radius:3,color:'#fff',weight:0,fillColor:'#fff',fillOpacity:1}).addTo(m)};
+dot(a,'#1565C0');dot(b,'#D32F2F');
+const upper=a[0]>=b[0];
+const tag=(p,cls,t,s,flip)=>L.marker(p,{interactive:false,keyboard:false,icon:L.divIcon({className:'',iconSize:[0,0],html:`<div class="lab ${cls}${flip?' flip':''}">${t}<small>${s}</small></div>`})}).addTo(m);
+tag(a,'e','EXISTING (in atlas)',a[0].toFixed(6)+', '+a[1].toFixed(6),!upper);
+tag(b,'n','NEW (from church)',b[0].toFixed(6)+', '+b[1].toFixed(6),upper);
+if(dist){const mid=[(a[0]+b[0])/2,(a[1]+b[1])/2];L.marker(mid,{interactive:false,keyboard:false,icon:L.divIcon({className:'',iconSize:[0,0],html:`<div class="dist">${dist} m apart</div>`})}).addTo(m)}
+let pend=0;img.on('loading',()=>{pend++});img.on('load',()=>{document.getElementById('ready').style.display='block';document.title='ready'});
+</script></body></html>
