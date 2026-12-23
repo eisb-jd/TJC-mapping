@@ -1,3 +1,4 @@
+import { demoOver, closedPage } from '../../shared/closed.js';
 // TJC demo — admin worker.
 // The whole admin address is protected by Cloudflare Access (email one-time code).
 // This worker also checks the signed-in email against ALLOWED_EMAILS.
@@ -209,6 +210,10 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const email = who(request, env);
+    if (email && demoOver(env)) {
+      const owners = (env.OWNER_EMAILS || '').toLowerCase().split(',').map((x) => x.trim()).filter(Boolean);
+      if (!owners.includes(email)) return closedPage(env);
+    }
     if (!email) {
       return new Response('<h2 style="font-family:sans-serif">Access denied</h2><p style="font-family:sans-serif">This admin area is for invited church admins only.</p>',
         { status: 403, headers: { 'content-type': 'text/html' } });

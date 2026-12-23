@@ -3,10 +3,12 @@
   "name": "tjc-demo",
   "main": "src/index.js",
   "compatibility_date": "2026-11-01",
-  "assets": { "directory": "../site", "binding": "ASSETS", "not_found_handling": "none" },
+  "assets": { "directory": "../site", "binding": "ASSETS", "not_found_handling": "none", "run_worker_first": true },
   "d1_databases": [
     { "binding": "DB", "database_name": "tjc-demo", "database_id": "32422e27-6be7-45b0-b793-63f6abf2c11f" }
   ],
   "kv_namespaces": [ { "binding": "MEDIA", "id": "b3cf8c6cc53d43ceaf8c8478aaf9b48c" } ],
+  // After DEMO_END every page shows the "demo is private" notice. To reopen, change or remove this date and push.
+  "vars": { "DEMO_END": "2026-12-23T23:59:00+08:00" },
   "workers_dev": true
 }

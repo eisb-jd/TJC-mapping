@@ -1,3 +1,4 @@
+import { demoOver, closedPage } from '../../shared/closed.js';
 // TJC demo — public website worker.
 // Serves the static site, builds the church data live from the database,
 // accepts event requests from branches, and serves uploaded photos.
@@ -86,6 +87,7 @@ function infoArr(v) { if (!v) return []; try { const a = JSON.parse(v); if (Arra
 
 export default {
   async fetch(request, env) {
+    if (demoOver(env)) return closedPage(env);
     const url = new URL(request.url);
     const p = url.pathname;
     try {
