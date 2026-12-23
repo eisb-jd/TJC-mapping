@@ -39,6 +39,15 @@ function cleanInfo(v) {
   a = a.slice(0, 15).map((x) => ({ title: String(x.title || '').trim().slice(0, 120), text: String(x.text || '').trim().slice(0, 5000) })).filter((x) => x.title || x.text);
   return a.length ? JSON.stringify(a) : null;
 }
+const HOW = { ll: 'latitude/longitude pasted', plus: 'Google Plus Code', map: 'pin placed on map', kod: 'KodLokasi code' };
+function locSource(b) {
+  const mon = new Date().toLocaleString('en-GB', { month: 'short', year: 'numeric', timeZone: 'Asia/Kuala_Lumpur' });
+  return `Church-confirmed, ${mon}: entered on admin site (${HOW[b && b.loc_how] || 'pin placed on map'})`;
+}
+async function ensureKod(env, c) {
+  if (c.lat == null || c.kodlokasi) return;
+  try { const d = await kl(env, `/search?lat=${c.lat}&lng=${c.lon}`); c.kodlokasi = d.kod || d.kodlokasiCode || null; } catch (e) { /* leave empty; can be filled later */ }
+}
 function clean(b) {
   const s = (v, n) => (v == null ? null : String(v).trim().slice(0, n) || null);
   const num = (v) => (v === '' || v == null || isNaN(+v) ? null : +v);
@@ -82,25 +91,32 @@ async function api(request, env, email, url) {
     return J(results);
   }
   if (p === '/api/churches' && m === 'POST') {
-    const c = clean(await request.json());
+    const b = await request.json(); const c = clean(b);
     if (!c.name) return J({ error: 'Name is required.' }, 400);
+    await ensureKod(env, c);
     const mx = await env.DB.prepare('SELECT MAX(no) AS n FROM churches').first();
     const no = (mx && mx.n ? mx.n : 0) + 1, id = 'TJC-' + String(no).padStart(3, '0');
     await env.DB.prepare(`INSERT INTO churches (id,no,name,type,state,zone,subzone,address,lat,lon,kodlokasi,services,info,contact,social,photo,coord_source,status,updated_at,updated_by,photo_pos)
-      VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,'Added by church admin',?17,?18,?19,?20)`)
+      VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,?21,?17,?18,?19,?20)`)
       .bind(id, no, c.name, c.type, c.state, c.zone, c.subzone, c.address, c.lat, c.lon, c.kodlokasi, c.services, c.info, c.contact, c.social, c.photo,
-        c.lat ? 'Located' : 'Awaiting coordinates', new Date().toISOString(), email, c.photo_pos).run();
+        c.lat ? 'Located' : 'Awaiting coordinates', new Date().toISOString(), email, c.photo_pos, c.lat != null ? locSource(b) : 'Added by church admin').run();
     await audit(env, email, 'add', id, c.name);
     return J({ ok: true, id });
   }
   let mm = /^\/api\/churches\/(TJC-\d+)$/.exec(p);
   if (mm && m === 'PUT') {
-    const c = clean(await request.json());
+    const b = await request.json(); const c = clean(b);
     if (!c.name) return J({ error: 'Name is required.' }, 400);
+    const old = await env.DB.prepare('SELECT lat,lon,kodlokasi,coord_source FROM churches WHERE id=?1 AND deleted_at IS NULL').bind(mm[1]).first();
+    if (!old) return J({ error: 'Not found' }, 404);
+    const moved = c.lat != null && (old.lat == null || Math.abs(old.lat - c.lat) > 1e-6 || Math.abs(old.lon - c.lon) > 1e-6);
+    if (moved && c.kodlokasi && c.kodlokasi === old.kodlokasi) c.kodlokasi = null;   // old code belongs to the old spot
+    await ensureKod(env, c);
+    const src = c.lat == null ? old.coord_source : moved ? locSource(b) : old.coord_source;
     const r = await env.DB.prepare(`UPDATE churches SET name=?2,type=?3,state=?4,zone=?5,subzone=?6,address=?7,lat=?8,lon=?9,kodlokasi=?10,services=?11,info=?12,contact=?13,social=?14,photo=?15,
-      status=?16,updated_at=?17,updated_by=?18,photo_pos=?19 WHERE id=?1 AND deleted_at IS NULL`)
+      status=?16,updated_at=?17,updated_by=?18,photo_pos=?19,coord_source=?20 WHERE id=?1 AND deleted_at IS NULL`)
       .bind(mm[1], c.name, c.type, c.state, c.zone, c.subzone, c.address, c.lat, c.lon, c.kodlokasi, c.services, c.info, c.contact, c.social, c.photo,
-        c.lat ? 'Located' : 'Awaiting coordinates', new Date().toISOString(), email, c.photo_pos).run();
+        c.lat ? 'Located' : 'Awaiting coordinates', new Date().toISOString(), email, c.photo_pos, src).run();
     if (!r.meta.changes) return J({ error: 'Not found' }, 404);
     await audit(env, email, 'edit', mm[1], c.name);
     return J({ ok: true });
