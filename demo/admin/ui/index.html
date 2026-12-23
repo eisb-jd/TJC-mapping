@@ -81,7 +81,7 @@ table.ck .n:hover{background:var(--red);color:#fff}.legend span{display:inline-b
 </style>
 </head>
 <body>
-<div id="topbar"><span>Church admin area · only signed-in admins can see this page</span><span class="sp"></span><span class="cdown" title="This website expires on 23 Dec 2026, 11.59pm (Malaysia time)"></span><span class="me" id="me"></span><a href="/cdn-cgi/access/logout">Sign out</a></div>
+<div id="topbar"><span>Church admin area · only signed-in admins can see this page</span><span class="sp"></span><span class="cdown" title="This website expires on 31 Dec 2026, 11.59pm (Malaysia time)"></span><span class="me" id="me"></span><a href="/cdn-cgi/access/logout">Sign out</a></div>
 <header><a class="brand" id="home" href="#"><img src="logo-white.svg" alt="Gereja Yesus Benar"></a><span class="ttl">Admin</span><span class="demo">LIVE DEMO</span><span class="sp"></span><a class="back" id="live" href="#">&lsaquo; <span class="lg2">Back to </span>website</a></header>
 <nav><button data-t="churches" class="on">Church locations</button><button data-t="requests">Event requests <span class="badge" id="nreq" style="display:none"></span></button><button data-t="events">Calendar events</button><button data-t="activity">Activity</button></nav>
 <main>
@@ -365,6 +365,6 @@ addEventListener('resize',setStick);setStick();new ResizeObserver(setStick).obse
   if(ed&&CH.find(c=>c.id===ed))edit(ed);else if(tab){const b=document.querySelector(`nav button[data-t="${tab}"]`);if(b)b.click()}
   if(ed||tab)history.replaceState(null,'',location.pathname)}catch(e){document.querySelector('main').innerHTML='<div class="empty">'+esc(e.message)+'</div>'}})();
 </script>
-<script>(function(){const END=new Date('2026-12-23T23:59:00+08:00');function f(){const ms=END-Date.now();const els=document.querySelectorAll('.cdown');if(ms<=0){els.forEach(e=>{e.classList.add('over');e.innerHTML='<b>Website expired</b>'});try{if(!sessionStorage.getItem('tjcEndReload')){sessionStorage.setItem('tjcEndReload','1');setTimeout(()=>location.reload(),4000)}}catch(e){}return}const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3),p=n=>String(n).padStart(2,'0');els.forEach(e=>e.innerHTML='<span class="cl">Website expires in</span> <b>'+d+'d '+p(h)+'h '+p(m)+'m<span class="ss"> '+p(s)+'s</span></b>');setTimeout(f,1000)}f()})();</script>
+<script>(function(){const END=new Date('2026-12-31T23:59:00+08:00');function f(){const ms=END-Date.now();const els=document.querySelectorAll('.cdown');if(ms<=0){els.forEach(e=>{e.classList.add('over');e.innerHTML='<b>Website expired</b>'});try{if(!sessionStorage.getItem('tjcEndReload')){sessionStorage.setItem('tjcEndReload','1');setTimeout(()=>location.reload(),4000)}}catch(e){}return}const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3),p=n=>String(n).padStart(2,'0');els.forEach(e=>e.innerHTML='<span class="cl">Website expires in</span> <b>'+d+'d '+p(h)+'h '+p(m)+'m<span class="ss"> '+p(s)+'s</span></b>');setTimeout(f,1000)}f()})();</script>
 </body>
 </html>

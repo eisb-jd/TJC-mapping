@@ -9,6 +9,6 @@
   ],
   "kv_namespaces": [ { "binding": "MEDIA", "id": "b3cf8c6cc53d43ceaf8c8478aaf9b48c" } ],
   // After DEMO_END every page shows the "demo is private" notice. To reopen, change or remove this date and push.
-  "vars": { "DEMO_END": "2026-12-23T23:59:00+08:00" },
+  "vars": { "DEMO_END": "2026-12-31T23:59:00+08:00" },
   "workers_dev": true
 }
