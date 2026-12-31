@@ -11,8 +11,8 @@
   "vars": {
     "ALLOWED_EMAILS": "jeremy.defiry@earthinfo.com.my,emilly.tee@tjc.org.my,malikintjc@gmail.com",
     "PUBLIC_URL": "https://tjc-demo.eisb.workers.dev",
-    // After DEMO_END only OWNER_EMAILS can use the admin area; other admins see the "demo is private" notice.
-    "DEMO_END": "2026-12-31T23:59:00+08:00",
+    // Admin area kept open for all ALLOWED_EMAILS until further notice (no DEMO_END).
+    // To close it again: add "DEMO_END": "<date>" here; after that only OWNER_EMAILS can use it.
     "OWNER_EMAILS": "jeremy.defiry@earthinfo.com.my"
   },
   // KL_API_KEY is a secret: add it in the Cloudflare dashboard, never in this file.
